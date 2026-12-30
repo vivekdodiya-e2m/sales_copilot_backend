@@ -1,0 +1,1390 @@
+{
+  "deals": [
+    {
+      "id": "DL-1001",
+      "agencyName": "Northstar Creative Co.",
+      "website": "northstarcreative.co",
+      "vertical": "Brand & Creative Agency",
+      "teamSize": "32 people",
+      "location": "Austin, TX",
+      "value": 28000,
+      "stage": "lead",
+      "priority": "medium",
+      "owner": "Ananya Menon",
+      "createdDaysAgo": 74,
+      "lastInteractionDaysAgo": 6,
+      "summary": "Boutique brand studio looking to replace scattered Notion trackers with a structured retainer pipeline for 4 BD leads.",
+      "contact": {
+        "id": "CT-2001",
+        "name": "Clara Jensen",
+        "role": "VP of Growth",
+        "email": "clara@northstarcreative.co",
+        "phone": "+1 (512) 480-2190",
+        "location": "Austin, TX"
+      },
+      "notes": [
+        {
+          "daysAgo": 72,
+          "time": "10:15",
+          "author": "Ananya Menon",
+          "content": "Inbound intro from agency founders Slack group. Clara mentioned they track ~35 active brand pitch opportunities in spreadsheets and frequently miss post-pitch follow-ups."
+        },
+        {
+          "daysAgo": 38,
+          "time": "15:00",
+          "author": "Ananya Menon",
+          "content": "Brief check-in call. Their team is finishing a major Q4 rebrand sprint and wants to revisit CRM evaluation once bandwidth opens up."
+        },
+        {
+          "daysAgo": 6,
+          "time": "11:30",
+          "author": "Ananya Menon",
+          "content": "Clara replied to our product update email. She is interested in seeing how account directors can log call recaps quickly without filling out ten required CRM fields.",
+          "extracted": [
+            {
+              "description": "Send 15-minute discovery walkthrough slots for early next week",
+              "dueDelta": 2
+            }
+          ]
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Send 15-minute discovery walkthrough slots for early next week",
+          "dueDelta": 2,
+          "source": "ai_extracted"
+        }
+      ]
+    },
+    {
+      "id": "DL-1002",
+      "agencyName": "Kestrel Digital",
+      "website": "kestreldigital.io",
+      "vertical": "Performance Marketing",
+      "teamSize": "48 people",
+      "location": "Chicago, IL",
+      "value": 34500,
+      "stage": "lead",
+      "priority": "high",
+      "owner": "Rohan Kapoor",
+      "createdDaysAgo": 68,
+      "lastInteractionDaysAgo": 5,
+      "summary": "Paid media agency scaling outbound new-business efforts across e-commerce brands; currently evaluating lightweight CRM workflows.",
+      "contact": {
+        "id": "CT-2002",
+        "name": "Vikram Nair",
+        "role": "Managing Partner",
+        "email": "vikram@kestreldigital.io",
+        "phone": "+1 (312) 704-8821",
+        "location": "Chicago, IL"
+      },
+      "notes": [
+        {
+          "daysAgo": 65,
+          "time": "14:20",
+          "author": "Rohan Kapoor",
+          "content": "Met Vikram at an agency leadership roundtable. Kestrel doubled headcount this year and their legacy HubSpot instance is cluttered with stale leads and unused marketing seats."
+        },
+        {
+          "daysAgo": 31,
+          "time": "16:10",
+          "author": "Rohan Kapoor",
+          "content": "Shared a short Loom showing pipeline stages and follow-up tracking. Vikram forwarded it to their Operations Manager to compare seat costs."
+        },
+        {
+          "daysAgo": 5,
+          "time": "09:45",
+          "author": "Rohan Kapoor",
+          "content": "Vikram asked whether partners can ask Claude Desktop for a pre-call brief before client pitch calls. Strong interest in MCP connectivity.",
+          "extracted": [
+            {
+              "description": "Share MCP pre-call brief overview and schedule technical qualification call",
+              "dueDelta": -2
+            }
+          ]
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Share MCP pre-call brief overview and schedule technical qualification call",
+          "dueDelta": -2,
+          "source": "ai_extracted"
+        }
+      ]
+    },
+    {
+      "id": "DL-1003",
+      "agencyName": "Signal & Frame Studio",
+      "website": "signalandframe.com",
+      "vertical": "Video & Motion Production",
+      "teamSize": "19 people",
+      "location": "Portland, OR",
+      "value": 19000,
+      "stage": "lead",
+      "priority": "low",
+      "owner": "Maya Lin",
+      "createdDaysAgo": 61,
+      "lastInteractionDaysAgo": 11,
+      "summary": "Production agency exploring a clean deal board to manage SaaS launch video retainers and multi-quarter renewals.",
+      "contact": {
+        "id": "CT-2003",
+        "name": "Hannah Brooks",
+        "role": "Founder",
+        "email": "hannah@signalandframe.com",
+        "phone": "+1 (503) 619-3304",
+        "location": "Portland, OR"
+      },
+      "notes": [
+        {
+          "daysAgo": 58,
+          "time": "13:00",
+          "author": "Maya Lin",
+          "content": "Initial website inquiry. Hannah runs BD herself alongside one executive producer and wants a calm interface without heavy reporting bloat."
+        },
+        {
+          "daysAgo": 11,
+          "time": "10:40",
+          "author": "Maya Lin",
+          "content": "Sent pricing tiers for small agency teams. Hannah said she will review with her co-producer after current client shoot wraps."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Follow up with Hannah on small-team seat count and Q1 rollout timing",
+          "dueDelta": 5,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1004",
+      "agencyName": "Marrow Media Group",
+      "website": "marrowmedia.co",
+      "vertical": "B2B Content & SEO Agency",
+      "teamSize": "41 people",
+      "location": "Boston, MA",
+      "value": 42000,
+      "stage": "lead",
+      "priority": "high",
+      "owner": "Ananya Menon",
+      "createdDaysAgo": 80,
+      "lastInteractionDaysAgo": 4,
+      "summary": "Fast-growing B2B content agency evaluating SalesPilot for 8 account executives and partner-level deal reviews.",
+      "contact": {
+        "id": "CT-2004",
+        "name": "Daniel Cho",
+        "role": "Head of Client Services",
+        "email": "dcho@marrowmedia.co",
+        "phone": "+1 (617) 592-4418",
+        "location": "Boston, MA"
+      },
+      "notes": [
+        {
+          "daysAgo": 78,
+          "time": "11:00",
+          "author": "Ananya Menon",
+          "content": "Referred by Beacon Strategy Group. Daniel noted their weekly pipeline meetings take 90 minutes because deal notes are scattered across Google Docs and Slack threads."
+        },
+        {
+          "daysAgo": 42,
+          "time": "14:30",
+          "author": "Ananya Menon",
+          "content": "Shared sample deal timeline layout. Daniel liked the chronological note structure and explicit follow-up ownership."
+        },
+        {
+          "daysAgo": 4,
+          "time": "16:00",
+          "author": "Ananya Menon",
+          "content": "Daniel confirmed budget is earmarked for next quarter and asked to include their Managing Director on a formal qualification call."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Confirm discovery call agenda with Daniel and Marrow Managing Director",
+          "dueDelta": 1,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1005",
+      "agencyName": "Copperline Interactive",
+      "website": "copperlineinteractive.com",
+      "vertical": "Webflow & Dev Agency",
+      "teamSize": "26 people",
+      "location": "Denver, CO",
+      "value": 24000,
+      "stage": "lead",
+      "priority": "medium",
+      "owner": "Maya Lin",
+      "createdDaysAgo": 52,
+      "lastInteractionDaysAgo": 9,
+      "summary": "Web engineering agency looking for clean pipeline hygiene and structured proposal follow-ups across 3 partners.",
+      "contact": {
+        "id": "CT-2005",
+        "name": "Sofia Alvarez",
+        "role": "Operations Director",
+        "email": "sofia@copperlineinteractive.com",
+        "phone": "+1 (303) 841-7752",
+        "location": "Denver, CO"
+      },
+      "notes": [
+        {
+          "daysAgo": 50,
+          "time": "12:15",
+          "author": "Maya Lin",
+          "content": "Discovery intro call. Sofia explained they currently use Pipedrive but partners rarely log notes after discovery calls."
+        },
+        {
+          "daysAgo": 9,
+          "time": "15:25",
+          "author": "Maya Lin",
+          "content": "Sent migration overview showing CSV import of contacts and active agency retainers."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Check in with Sofia on Pipedrive renewal date and evaluation timeline",
+          "dueDelta": 7,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1006",
+      "agencyName": "Alder Brand Labs",
+      "website": "alderbrandlabs.com",
+      "vertical": "Packaging & Identity Studio",
+      "teamSize": "22 people",
+      "location": "Seattle, WA",
+      "value": 31000,
+      "stage": "lead",
+      "priority": "low",
+      "owner": "Rohan Kapoor",
+      "createdDaysAgo": 47,
+      "lastInteractionDaysAgo": 14,
+      "summary": "Consumer brand studio interested in tracking CPG pitch opportunities and quarterly check-in reminders.",
+      "contact": {
+        "id": "CT-2006",
+        "name": "Tom Gallagher",
+        "role": "Strategy Lead",
+        "email": "tom@alderbrandlabs.com",
+        "phone": "+1 (206) 491-6032",
+        "location": "Seattle, WA"
+      },
+      "notes": [
+        {
+          "daysAgo": 45,
+          "time": "10:00",
+          "author": "Rohan Kapoor",
+          "content": "Connected via LinkedIn outbound. Tom mentioned they lose visibility on warm CPG prospects whenever pitch timelines slip by 60-90 days."
+        },
+        {
+          "daysAgo": 14,
+          "time": "14:05",
+          "author": "Rohan Kapoor",
+          "content": "Sent quick product summary deck. Waiting for partner alignment before booking full walkthrough."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Send follow-up note to Tom with CPG agency pipeline template",
+          "dueDelta": 9,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1007",
+      "agencyName": "PixelCraft Studio",
+      "website": "pixelcraftstudio.io",
+      "vertical": "Digital Product & UX Studio",
+      "teamSize": "54 people",
+      "location": "New York, NY",
+      "value": 46000,
+      "stage": "qualified",
+      "priority": "high",
+      "owner": "Ananya Menon",
+      "createdDaysAgo": 86,
+      "lastInteractionDaysAgo": 3,
+      "summary": "Product design studio (Co-Founder Rahul Mehta — distinct from BrightWave Agency) seeking unified BD pipeline and Claude Desktop MCP workflows for partner prep.",
+      "contact": {
+        "id": "CT-2007",
+        "name": "Rahul Mehta",
+        "role": "Co-Founder & Head of Delivery",
+        "email": "rahul@pixelcraftstudio.io",
+        "phone": "+1 (646) 814-2935",
+        "location": "New York, NY"
+      },
+      "notes": [
+        {
+          "daysAgo": 84,
+          "time": "11:20",
+          "author": "Ananya Menon",
+          "content": "Introductory call with Rahul Mehta at PixelCraft Studio (New York UX consultancy). They run 12–15 concurrent enterprise design pitches per quarter and want clean deal visibility without heavyweight Salesforce admin overhead."
+        },
+        {
+          "daysAgo": 53,
+          "time": "15:45",
+          "author": "Ananya Menon",
+          "content": "Product walkthrough with Rahul and their Operations Lead. Confirmed they need structured follow-up reminders and fast note capture directly after Zoom discovery calls."
+        },
+        {
+          "daysAgo": 21,
+          "time": "13:10",
+          "author": "Rohan Kapoor",
+          "content": "Technical review of SalesPilot MCP architecture. Rahul uses Claude Desktop daily and specifically highlighted the importance of disambiguating contacts by agency ID and requiring explicit human confirmation before saving extracted follow-ups."
+        },
+        {
+          "daysAgo": 3,
+          "time": "16:30",
+          "author": "Ananya Menon",
+          "source": "mcp_claude",
+          "content": "Qualification call wrapped with strong alignment. Rahul confirmed 12 seats for partners and client directors, targeting a January rollout once we share a tailored scope estimate.",
+          "extracted": [
+            {
+              "description": "Send 12-seat annual scoping proposal for PixelCraft Studio",
+              "dueDelta": -1
+            },
+            {
+              "description": "Confirm SSO and API token rotation details with PixelCraft IT lead",
+              "dueDelta": 4
+            }
+          ]
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Send 12-seat annual scoping proposal for PixelCraft Studio",
+          "dueDelta": -1,
+          "source": "mcp_claude"
+        },
+        {
+          "description": "Confirm SSO and API token rotation details with PixelCraft IT lead",
+          "dueDelta": 4,
+          "source": "mcp_claude"
+        }
+      ]
+    },
+    {
+      "id": "DL-1008",
+      "agencyName": "Verve Performance",
+      "website": "verveperformance.co",
+      "vertical": "Paid Social & Growth Agency",
+      "teamSize": "63 people",
+      "location": "Los Angeles, CA",
+      "value": 52000,
+      "stage": "qualified",
+      "priority": "high",
+      "owner": "Rohan Kapoor",
+      "createdDaysAgo": 79,
+      "lastInteractionDaysAgo": 2,
+      "summary": "High-velocity DTC growth agency replacing an overgrown Airtable pipeline with SalesPilot for 14 BD and account leads.",
+      "contact": {
+        "id": "CT-2008",
+        "name": "Priya Kulkarni",
+        "role": "VP of Paid Media",
+        "email": "priya@verveperformance.co",
+        "phone": "+1 (310) 922-1470",
+        "location": "Los Angeles, CA"
+      },
+      "notes": [
+        {
+          "daysAgo": 76,
+          "time": "10:30",
+          "author": "Rohan Kapoor",
+          "content": "Qualified inbound demo request. Priya owns new-business pipeline alongside their CEO and wants consistent stage definitions across all account pitches."
+        },
+        {
+          "daysAgo": 44,
+          "time": "14:15",
+          "author": "Rohan Kapoor",
+          "content": "Reviewed their Airtable fields—only 7 core properties are actively used. SalesPilot covers 100% of their workflow out of the box."
+        },
+        {
+          "daysAgo": 2,
+          "time": "11:50",
+          "author": "Rohan Kapoor",
+          "content": "Priya asked for a clean pricing breakdown comparing quarterly vs annual billing ahead of their executive sync today.",
+          "extracted": [
+            {
+              "description": "Deliver annual vs quarterly pricing options before Verve leadership sync",
+              "dueDelta": 0
+            }
+          ]
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Deliver annual vs quarterly pricing options before Verve leadership sync",
+          "dueDelta": 0,
+          "source": "ai_extracted"
+        }
+      ]
+    },
+    {
+      "id": "DL-1009",
+      "agencyName": "Harborline PR",
+      "website": "harborlinepr.com",
+      "vertical": "Tech PR & Communications",
+      "teamSize": "29 people",
+      "location": "San Francisco, CA",
+      "value": 29500,
+      "stage": "qualified",
+      "priority": "medium",
+      "owner": "Maya Lin",
+      "createdDaysAgo": 70,
+      "lastInteractionDaysAgo": 5,
+      "summary": "B2B tech PR firm consolidating partner introductions, VC referrals, and retainer proposals into one calm CRM.",
+      "contact": {
+        "id": "CT-2009",
+        "name": "Marcus Reid",
+        "role": "Senior Director",
+        "email": "mreid@harborlinepr.com",
+        "phone": "+1 (415) 390-8114",
+        "location": "San Francisco, CA"
+      },
+      "notes": [
+        {
+          "daysAgo": 68,
+          "time": "09:30",
+          "author": "Maya Lin",
+          "content": "Discovery call with Marcus. Harborline gets 80% of pipeline from VC portfolio intros and struggles to maintain cadence after initial founder chats."
+        },
+        {
+          "daysAgo": 29,
+          "time": "15:00",
+          "author": "Maya Lin",
+          "content": "Demonstrated Follow-ups view and overdue filtering. Marcus immediately saw value for keeping partners accountable on warm referrals."
+        },
+        {
+          "daysAgo": 5,
+          "time": "13:45",
+          "author": "Maya Lin",
+          "content": "Confirmed budget range ($28k–$32k/yr) and 9 active seats. Next step is preparing a concise proposal for the managing partners."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Draft 9-seat proposal and onboarding checklist for Harborline PR",
+          "dueDelta": 3,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1010",
+      "agencyName": "Forma Design Partners",
+      "website": "formadesignpartners.com",
+      "vertical": "Design Systems & UI Studio",
+      "teamSize": "37 people",
+      "location": "Toronto, ON",
+      "value": 38000,
+      "stage": "qualified",
+      "priority": "medium",
+      "owner": "Ananya Menon",
+      "createdDaysAgo": 64,
+      "lastInteractionDaysAgo": 7,
+      "summary": "Enterprise design systems studio standardizing partner business development and pre-call briefing preparation.",
+      "contact": {
+        "id": "CT-2010",
+        "name": "Elena Rostova",
+        "role": "Principal",
+        "email": "elena@formadesignpartners.com",
+        "phone": "+1 (416) 558-9204",
+        "location": "Toronto, ON"
+      },
+      "notes": [
+        {
+          "daysAgo": 62,
+          "time": "14:00",
+          "author": "Ananya Menon",
+          "content": "First qualification call with Elena. Forma partners split time between design delivery and BD, so pre-call context retrieval is a top pain point."
+        },
+        {
+          "daysAgo": 24,
+          "time": "11:15",
+          "author": "Ananya Menon",
+          "content": "Walked through Claude Desktop MCP integration using get_pre_call_brief. Elena called it the exact missing link for busy principals."
+        },
+        {
+          "daysAgo": 7,
+          "time": "16:20",
+          "author": "Ananya Menon",
+          "content": "Elena is gathering final seat count from their Montreal and Toronto principals before moving to proposal stage."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Confirm final Toronto + Montreal seat count with Elena Rostova",
+          "dueDelta": 6,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1011",
+      "agencyName": "Driftwood Collective",
+      "website": "driftwoodcollective.co",
+      "vertical": "Lifecycle & Retention Agency",
+      "teamSize": "25 people",
+      "location": "San Diego, CA",
+      "value": 27500,
+      "stage": "qualified",
+      "priority": "low",
+      "owner": "Maya Lin",
+      "createdDaysAgo": 55,
+      "lastInteractionDaysAgo": 8,
+      "summary": "Retention marketing agency migrating off spreadsheets to formalize 5-stage agency deal tracking.",
+      "contact": {
+        "id": "CT-2011",
+        "name": "Ben Carter",
+        "role": "Account Director",
+        "email": "ben@driftwoodcollective.co",
+        "phone": "+1 (619) 733-5120",
+        "location": "San Diego, CA"
+      },
+      "notes": [
+        {
+          "daysAgo": 53,
+          "time": "10:50",
+          "author": "Maya Lin",
+          "content": "Qualified call with Ben. They manage 20–30 active prospect conversations and need simple visibility into overdue follow-ups."
+        },
+        {
+          "daysAgo": 8,
+          "time": "15:10",
+          "author": "Maya Lin",
+          "content": "Ben confirmed SalesPilot matches their team workflow; waiting on founder approval to move into proposal review."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Follow up with Ben on founder sign-off for Q1 proposal",
+          "dueDelta": 8,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1012",
+      "agencyName": "BrightWave Agency",
+      "website": "brightwaveagency.com",
+      "vertical": "Full-Service Digital Agency",
+      "teamSize": "85 people",
+      "location": "San Francisco, CA",
+      "value": 64000,
+      "stage": "proposal",
+      "priority": "high",
+      "owner": "Ananya Menon",
+      "createdDaysAgo": 92,
+      "lastInteractionDaysAgo": 2,
+      "summary": "Flagship full-service agency (Managing Director Rahul Mehta — distinct from PixelCraft Studio) evaluating a 18-seat rollout with Claude Desktop MCP integration.",
+      "contact": {
+        "id": "CT-2012",
+        "name": "Rahul Mehta",
+        "role": "Managing Director",
+        "email": "rahul.mehta@brightwaveagency.com",
+        "phone": "+1 (415) 629-4810",
+        "location": "San Francisco, CA"
+      },
+      "notes": [
+        {
+          "daysAgo": 90,
+          "time": "10:00",
+          "author": "Ananya Menon",
+          "content": "Initial discovery call with Rahul Mehta (Managing Director at BrightWave Agency, SF). BrightWave has 85 staff across brand, media, and web engineering, with 18 people touching new business. Current CRM adoption is under 35% because partners dislike manual logging."
+        },
+        {
+          "daysAgo": 64,
+          "time": "14:30",
+          "author": "Ananya Menon",
+          "content": "Deep-dive workflow session with Rahul and Head of BD Operations (Nadia Patel). Mapped their 5 agency stages and verified that follow-up extraction from plain-English call notes with human review directly addresses their adoption gap."
+        },
+        {
+          "daysAgo": 35,
+          "time": "11:15",
+          "author": "Rohan Kapoor",
+          "content": "Completed MCP integration review with BrightWave technical lead. Walked through Streamable HTTP transport, Bearer token authentication, and read/write boundaries across search_deals, get_pre_call_brief, log_call_note, and list_due_followups."
+        },
+        {
+          "daysAgo": 12,
+          "time": "16:00",
+          "author": "Ananya Menon",
+          "content": "Sent formal $64,000 annual proposal covering 18 workspace seats, historical note migration, and MCP Admin configuration support.",
+          "extracted": [
+            {
+              "description": "Review security & data retention addendum with BrightWave legal",
+              "dueDelta": -3
+            }
+          ]
+        },
+        {
+          "daysAgo": 2,
+          "time": "15:20",
+          "author": "Ananya Menon",
+          "source": "mcp_claude",
+          "content": "Proposal review call with Rahul Mehta. Pricing and seat structure are approved in principle. Rahul asked us to clarify token regeneration behavior for departing employees and send the redlined MSA before Friday.",
+          "extracted": [
+            {
+              "description": "Send updated MSA redlines and MCP token lifecycle note to Rahul Mehta",
+              "dueDelta": 1
+            }
+          ]
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Review security & data retention addendum with BrightWave legal",
+          "dueDelta": -3,
+          "source": "ai_extracted"
+        },
+        {
+          "description": "Send updated MSA redlines and MCP token lifecycle note to Rahul Mehta",
+          "dueDelta": 1,
+          "source": "mcp_claude"
+        }
+      ]
+    },
+    {
+      "id": "DL-1013",
+      "agencyName": "Redwood Growth Partners",
+      "website": "redwoodgrowth.co",
+      "vertical": "B2B Demand Generation",
+      "teamSize": "68 people",
+      "location": "New York, NY",
+      "value": 58000,
+      "stage": "proposal",
+      "priority": "high",
+      "owner": "Rohan Kapoor",
+      "createdDaysAgo": 85,
+      "lastInteractionDaysAgo": 4,
+      "summary": "B2B demand-gen consultancy reviewing a 16-seat annual proposal to unify client acquisition pipeline and weekly partner reviews.",
+      "contact": {
+        "id": "CT-2013",
+        "name": "Claire Bennett",
+        "role": "Head of Revenue Ops",
+        "email": "claire@redwoodgrowth.co",
+        "phone": "+1 (212) 641-3902",
+        "location": "New York, NY"
+      },
+      "notes": [
+        {
+          "daysAgo": 82,
+          "time": "13:30",
+          "author": "Rohan Kapoor",
+          "content": "Qualification call with Claire Bennett. Redwood wants clean separation between active agency retainers and net-new pitch deals."
+        },
+        {
+          "daysAgo": 48,
+          "time": "10:45",
+          "author": "Rohan Kapoor",
+          "content": "Live sandbox review with 4 account directors. High praise for the uncluttered Kanban board and immediate Won/Lost confirmation guardrails."
+        },
+        {
+          "daysAgo": 15,
+          "time": "15:00",
+          "author": "Rohan Kapoor",
+          "content": "Delivered $58,000 proposal including custom onboarding session for their BD pod."
+        },
+        {
+          "daysAgo": 4,
+          "time": "11:40",
+          "author": "Rohan Kapoor",
+          "content": "Claire noted CFO wants to confirm net-30 invoice terms and onboarding dates before moving to contract negotiation.",
+          "extracted": [
+            {
+              "description": "Confirm net-30 billing terms and January kickoff schedule with Claire",
+              "dueDelta": -2
+            }
+          ]
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Confirm net-30 billing terms and January kickoff schedule with Claire",
+          "dueDelta": -2,
+          "source": "ai_extracted"
+        }
+      ]
+    },
+    {
+      "id": "DL-1014",
+      "agencyName": "Studio Halcyon",
+      "website": "studiohalcyon.design",
+      "vertical": "Digital Brand & Web Studio",
+      "teamSize": "44 people",
+      "location": "London, UK",
+      "value": 41000,
+      "stage": "proposal",
+      "priority": "medium",
+      "owner": "Ananya Menon",
+      "createdDaysAgo": 77,
+      "lastInteractionDaysAgo": 3,
+      "summary": "Transatlantic digital brand agency evaluating SalesPilot to align London and New York BD teams on one pipeline.",
+      "contact": {
+        "id": "CT-2014",
+        "name": "Arjun Desai",
+        "role": "Founder",
+        "email": "arjun@studiohalcyon.design",
+        "phone": "+44 20 7946 0821",
+        "location": "London, UK"
+      },
+      "notes": [
+        {
+          "daysAgo": 74,
+          "time": "09:15",
+          "author": "Ananya Menon",
+          "content": "Initial meeting with Arjun. Studio Halcyon operates across London and NYC and needs a single source of truth for multi-month brand pitches."
+        },
+        {
+          "daysAgo": 39,
+          "time": "11:00",
+          "author": "Ananya Menon",
+          "content": "Demonstrated deal notes timeline and follow-up review modal. Arjun appreciated that AI suggestions never overwrite records without human confirmation."
+        },
+        {
+          "daysAgo": 3,
+          "time": "10:25",
+          "author": "Ananya Menon",
+          "content": "Shared $41,000 proposal. Arjun is reviewing with his NY managing partner today."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Walk through Studio Halcyon proposal questions with Arjun & NY partner",
+          "dueDelta": 0,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1015",
+      "agencyName": "Cinder & Co. Marketing",
+      "website": "cinderandco.com",
+      "vertical": "Integrated Creative Agency",
+      "teamSize": "38 people",
+      "location": "Atlanta, GA",
+      "value": 36000,
+      "stage": "proposal",
+      "priority": "medium",
+      "owner": "Maya Lin",
+      "createdDaysAgo": 69,
+      "lastInteractionDaysAgo": 6,
+      "summary": "Regional creative agency evaluating SalesPilot to replace manual Monday pipeline decks with a live Kanban view.",
+      "contact": {
+        "id": "CT-2015",
+        "name": "Natalie Park",
+        "role": "Director of Accounts",
+        "email": "natalie@cinderandco.com",
+        "phone": "+1 (404) 518-2940",
+        "location": "Atlanta, GA"
+      },
+      "notes": [
+        {
+          "daysAgo": 66,
+          "time": "14:10",
+          "author": "Maya Lin",
+          "content": "Intro call with Natalie. Every Monday her team spends 3 hours copying updates from email into slides for the partners."
+        },
+        {
+          "daysAgo": 30,
+          "time": "11:30",
+          "author": "Maya Lin",
+          "content": "Ran live demo with Natalie and agency COO. Confirmed strong fit for their 10-person BD and account leadership team."
+        },
+        {
+          "daysAgo": 6,
+          "time": "15:45",
+          "author": "Maya Lin",
+          "content": "Delivered $36,000 proposal. Natalie requested two agency customer references before final decision."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Introduce Natalie Park to two agency customer references",
+          "dueDelta": 2,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1016",
+      "agencyName": "Monolith Webworks",
+      "website": "monolithwebworks.dev",
+      "vertical": "Headless Commerce & Engineering",
+      "teamSize": "51 people",
+      "location": "Minneapolis, MN",
+      "value": 49500,
+      "stage": "proposal",
+      "priority": "high",
+      "owner": "Rohan Kapoor",
+      "createdDaysAgo": 81,
+      "lastInteractionDaysAgo": 5,
+      "summary": "Technical Shopify Plus & headless web agency strongly drawn to SalesPilot MCP tools for developer-friendly CRM access.",
+      "contact": {
+        "id": "CT-2016",
+        "name": "Owen Wright",
+        "role": "Technical Director",
+        "email": "owen@monolithwebworks.dev",
+        "phone": "+1 (612) 803-4195",
+        "location": "Minneapolis, MN"
+      },
+      "notes": [
+        {
+          "daysAgo": 79,
+          "time": "13:00",
+          "author": "Rohan Kapoor",
+          "content": "Technical founders want a CRM that fits their engineering mindset—clean REST/MCP schemas, fast UI, and zero bloat."
+        },
+        {
+          "daysAgo": 40,
+          "time": "16:15",
+          "author": "Rohan Kapoor",
+          "content": "Reviewed MCP Admin panel concepts and Streamable HTTP config. Owen loved that tool schemas are transparent and toggleable per workspace."
+        },
+        {
+          "daysAgo": 5,
+          "time": "14:20",
+          "author": "Rohan Kapoor",
+          "content": "Sent $49,500 annual proposal. Owen asked for a brief call to confirm read/write permissions for junior account managers."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Send MCP tool permission scope summary to Owen Wright",
+          "dueDelta": -4,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1017",
+      "agencyName": "Summit Demand Agency",
+      "website": "summitdemand.io",
+      "vertical": "Enterprise B2B Growth Agency",
+      "teamSize": "112 people",
+      "location": "New York, NY",
+      "value": 84000,
+      "stage": "negotiation",
+      "priority": "high",
+      "owner": "Ananya Menon",
+      "createdDaysAgo": 94,
+      "lastInteractionDaysAgo": 1,
+      "summary": "Largest active agency deal; finalizing 25-seat enterprise contract, procurement redlines, and phased MCP rollout for senior partners.",
+      "contact": {
+        "id": "CT-2017",
+        "name": "Rachel Kim",
+        "role": "Chief Operating Officer",
+        "email": "rachel.kim@summitdemand.io",
+        "phone": "+1 (212) 890-5512",
+        "location": "New York, NY"
+      },
+      "notes": [
+        {
+          "daysAgo": 92,
+          "time": "11:00",
+          "author": "Ananya Menon",
+          "content": "Executive discovery with Rachel Kim. Summit Demand manages $18M+ in annual client retainers and wants a disciplined CRM for their 25 client partners and BD directors."
+        },
+        {
+          "daysAgo": 61,
+          "time": "14:00",
+          "author": "Ananya Menon",
+          "content": "Completed 2-week structured pilot evaluation with 5 partner leads. Team logged 40+ simulated call notes and praised the extraction review workflow."
+        },
+        {
+          "daysAgo": 28,
+          "time": "16:30",
+          "author": "Ananya Menon",
+          "content": "Moved into commercial negotiation at $84,000/yr. Legal returned minor edits on SLA uptime and data export clause."
+        },
+        {
+          "daysAgo": 1,
+          "time": "15:10",
+          "author": "Ananya Menon",
+          "source": "mcp_claude",
+          "content": "Procurement sync with Rachel Kim and Legal Counsel. Only remaining item is confirming the 2-year price lock cap (5%) and final signature routing.",
+          "extracted": [
+            {
+              "description": "Send clean execution copy of MSA with 5% renewal cap to Rachel Kim",
+              "dueDelta": -1
+            },
+            {
+              "description": "Schedule kickoff & data import session with Summit Ops team",
+              "dueDelta": 4
+            }
+          ]
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Send clean execution copy of MSA with 5% renewal cap to Rachel Kim",
+          "dueDelta": -1,
+          "source": "mcp_claude"
+        },
+        {
+          "description": "Schedule kickoff & data import session with Summit Ops team",
+          "dueDelta": 4,
+          "source": "mcp_claude"
+        }
+      ]
+    },
+    {
+      "id": "DL-1018",
+      "agencyName": "Cobalt Brandworks",
+      "website": "cobaltbrandworks.com",
+      "vertical": "Global Brand Consultancy",
+      "teamSize": "94 people",
+      "location": "San Francisco, CA",
+      "value": 72000,
+      "stage": "negotiation",
+      "priority": "high",
+      "owner": "Rohan Kapoor",
+      "createdDaysAgo": 89,
+      "lastInteractionDaysAgo": 2,
+      "summary": "Multi-office brand consultancy negotiating annual retainer terms for 22 seats across San Francisco and London offices.",
+      "contact": {
+        "id": "CT-2018",
+        "name": "Siddharth Rao",
+        "role": "Managing Partner",
+        "email": "siddharth@cobaltbrandworks.com",
+        "phone": "+1 (415) 782-6640",
+        "location": "San Francisco, CA"
+      },
+      "notes": [
+        {
+          "daysAgo": 87,
+          "time": "10:30",
+          "author": "Rohan Kapoor",
+          "content": "Discovery with Siddharth Rao. Cobalt partners spend hours prepping for QBRs and new-business pitches; pre-call brief consolidation via MCP was the decisive differentiator."
+        },
+        {
+          "daysAgo": 51,
+          "time": "13:45",
+          "author": "Rohan Kapoor",
+          "content": "Presented custom $72,000 multi-office proposal. Siddharth aligned partners on retiring their legacy CRM at quarter-end."
+        },
+        {
+          "daysAgo": 17,
+          "time": "15:00",
+          "author": "Rohan Kapoor",
+          "content": "Legal approved standard DPA. Finance requested split semi-annual invoice schedule for year one."
+        },
+        {
+          "daysAgo": 2,
+          "time": "11:20",
+          "author": "Rohan Kapoor",
+          "content": "Spoke with Siddharth—he confirmed verbal approval on pricing and asked for revised order form reflecting semi-annual invoicing."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Deliver revised Cobalt order form with semi-annual invoice schedule",
+          "dueDelta": -5,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1019",
+      "agencyName": "Loom & Ledger Digital",
+      "website": "loomandledger.co",
+      "vertical": "Fintech Marketing Agency",
+      "teamSize": "58 people",
+      "location": "New York, NY",
+      "value": 54000,
+      "stage": "negotiation",
+      "priority": "medium",
+      "owner": "Maya Lin",
+      "createdDaysAgo": 83,
+      "lastInteractionDaysAgo": 1,
+      "summary": "Specialized fintech marketing agency completing security review and commercial redlines for 15 seats.",
+      "contact": {
+        "id": "CT-2019",
+        "name": "Tessa Lindqvist",
+        "role": "Commercial Director",
+        "email": "tessa@loomandledger.co",
+        "phone": "+1 (917) 402-1883",
+        "location": "New York, NY"
+      },
+      "notes": [
+        {
+          "daysAgo": 80,
+          "time": "12:00",
+          "author": "Maya Lin",
+          "content": "Discovery with Tessa. Because their clients are regulated fintechs, they require clear audit trails and explicit confirmation before AI tools modify CRM data."
+        },
+        {
+          "daysAgo": 43,
+          "time": "14:40",
+          "author": "Maya Lin",
+          "content": "Completed security questionnaire and reviewed Bearer token authentication controls in MCP Admin."
+        },
+        {
+          "daysAgo": 1,
+          "time": "10:05",
+          "author": "Maya Lin",
+          "content": "Tessa confirmed security sign-off is complete. Final call scheduled today to close out contract dates."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Finalize contract start date and counter-signature timeline with Tessa",
+          "dueDelta": 0,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1020",
+      "agencyName": "Oakhaven Media",
+      "website": "oakhavenmedia.com",
+      "vertical": "Media Buying & Attribution",
+      "teamSize": "76 people",
+      "location": "Chicago, IL",
+      "value": 61000,
+      "stage": "negotiation",
+      "priority": "high",
+      "owner": "Ananya Menon",
+      "createdDaysAgo": 88,
+      "lastInteractionDaysAgo": 3,
+      "summary": "Media buying agency negotiating annual license for 18 seats and structured follow-up governance across account leads.",
+      "contact": {
+        "id": "CT-2020",
+        "name": "David Morales",
+        "role": "VP of Partnerships",
+        "email": "dmorales@oakhavenmedia.com",
+        "phone": "+1 (312) 615-9930",
+        "location": "Chicago, IL"
+      },
+      "notes": [
+        {
+          "daysAgo": 86,
+          "time": "15:30",
+          "author": "Ananya Menon",
+          "content": "Introductory workshop with David Morales. Oakhaven loses momentum between RFP submissions and procurement follow-ups."
+        },
+        {
+          "daysAgo": 49,
+          "time": "11:45",
+          "author": "Ananya Menon",
+          "content": "Presented $61,000 commercial package. David championed the clean UI and fast onboarding compared to enterprise CRMs."
+        },
+        {
+          "daysAgo": 3,
+          "time": "14:15",
+          "author": "Ananya Menon",
+          "content": "David confirmed legal review is 90% done and asked to verify payment wire details for finance onboarding."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Send W-9 and ACH payment details to Oakhaven Finance",
+          "dueDelta": 0,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1021",
+      "agencyName": "Vanguard Studio Labs",
+      "website": "vanguardstudiolabs.com",
+      "vertical": "Product Launch & Creative",
+      "teamSize": "47 people",
+      "location": "Los Angeles, CA",
+      "value": 45000,
+      "stage": "negotiation",
+      "priority": "medium",
+      "owner": "Rohan Kapoor",
+      "createdDaysAgo": 75,
+      "lastInteractionDaysAgo": 4,
+      "summary": "Creative launch agency finalizing seat volume and Q1 implementation timeline after successful partner demo.",
+      "contact": {
+        "id": "CT-2021",
+        "name": "Chloe Mercer",
+        "role": "Head of Production",
+        "email": "chloe@vanguardstudiolabs.com",
+        "phone": "+1 (323) 510-7422",
+        "location": "Los Angeles, CA"
+      },
+      "notes": [
+        {
+          "daysAgo": 73,
+          "time": "11:10",
+          "author": "Rohan Kapoor",
+          "content": "Qualification call with Chloe. Production leads act as account owners and need quick visibility into upcoming follow-ups."
+        },
+        {
+          "daysAgo": 33,
+          "time": "16:00",
+          "author": "Rohan Kapoor",
+          "content": "Submitted $45,000 annual agreement for 13 seats. Partners loved the uncluttered layout."
+        },
+        {
+          "daysAgo": 4,
+          "time": "13:20",
+          "author": "Rohan Kapoor",
+          "content": "Chloe asked for a 5% multi-year discount option if they commit to 24 months."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Share 24-month commercial option with Chloe Mercer",
+          "dueDelta": 3,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1022",
+      "agencyName": "Beacon Strategy Group",
+      "website": "beaconstrategy.co",
+      "vertical": "GTM & Brand Strategy Consultancy",
+      "teamSize": "82 people",
+      "location": "Boston, MA",
+      "value": 78000,
+      "stage": "won",
+      "priority": "high",
+      "owner": "Ananya Menon",
+      "createdDaysAgo": 95,
+      "lastInteractionDaysAgo": 4,
+      "summary": "Closed-won 22-seat annual subscription; actively onboarding partners onto SalesPilot CRM and Claude Desktop MCP workflows.",
+      "closedReason": "Signed 12-month annual agreement; selected for UI clarity and MCP pre-call briefs.",
+      "contact": {
+        "id": "CT-2022",
+        "name": "Ethan Wallace",
+        "role": "Managing Director",
+        "email": "ethan@beaconstrategy.co",
+        "phone": "+1 (617) 844-1290",
+        "location": "Boston, MA"
+      },
+      "notes": [
+        {
+          "daysAgo": 93,
+          "time": "10:00",
+          "author": "Ananya Menon",
+          "content": "Initial consultation with Ethan Wallace. Beacon wanted a clean pipeline workspace that partners would actually open before every pitch call."
+        },
+        {
+          "daysAgo": 54,
+          "time": "14:30",
+          "author": "Ananya Menon",
+          "content": "Proposal review completed cleanly. Ethan championed the explicit confirmation guardrails on AI note extraction and deal closure."
+        },
+        {
+          "daysAgo": 18,
+          "time": "16:15",
+          "author": "Ananya Menon",
+          "content": "Contract counter-signed for $78,000 ARR (22 seats). Confirmed deal move to Won after final MSA execution."
+        },
+        {
+          "daysAgo": 4,
+          "time": "11:00",
+          "author": "Ananya Menon",
+          "content": "Onboarding check-in: 19 of 22 partners active in week two. Ethan already referred Marrow Media Group to us."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Complete partner CSV deal import verification for Beacon Strategy Group",
+          "dueDelta": -10,
+          "completed": true,
+          "completedDaysAgo": 11,
+          "source": "manual"
+        },
+        {
+          "description": "Run 30-day adoption check-in with Ethan Wallace",
+          "dueDelta": 11,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1023",
+      "agencyName": "Meridian Digital Co.",
+      "website": "meridiandigital.co",
+      "vertical": "Analytics & CRO Agency",
+      "teamSize": "56 people",
+      "location": "Seattle, WA",
+      "value": 55000,
+      "stage": "won",
+      "priority": "medium",
+      "owner": "Rohan Kapoor",
+      "createdDaysAgo": 91,
+      "lastInteractionDaysAgo": 7,
+      "summary": "Closed-won 15-seat annual contract; live across Seattle and Austin BD pods.",
+      "closedReason": "Approved by leadership after clean 10-day sandbox review and transparent pricing.",
+      "contact": {
+        "id": "CT-2023",
+        "name": "Meera Iyer",
+        "role": "Partner",
+        "email": "meera@meridiandigital.co",
+        "phone": "+1 (206) 712-4890",
+        "location": "Seattle, WA"
+      },
+      "notes": [
+        {
+          "daysAgo": 88,
+          "time": "11:30",
+          "author": "Rohan Kapoor",
+          "content": "Qualified call with Meera Iyer. Meridian wanted reliable follow-up accountability across 15 consultants pitching CRO retainers."
+        },
+        {
+          "daysAgo": 46,
+          "time": "15:20",
+          "author": "Rohan Kapoor",
+          "content": "Delivered $55,000 proposal. Zero legal redlines after reviewing data security docs."
+        },
+        {
+          "daysAgo": 14,
+          "time": "10:45",
+          "author": "Rohan Kapoor",
+          "content": "Deal closed Won! Payment cleared and workspace provisioned for 15 seats."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Send MCP Admin quickstart documentation to Meridian ops lead",
+          "dueDelta": -7,
+          "completed": true,
+          "completedDaysAgo": 7,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1024",
+      "agencyName": "Slatehouse Creative",
+      "website": "slatehousecreative.com",
+      "vertical": "SaaS Brand & Content Studio",
+      "teamSize": "42 people",
+      "location": "Austin, TX",
+      "value": 48000,
+      "stage": "won",
+      "priority": "medium",
+      "owner": "Maya Lin",
+      "createdDaysAgo": 84,
+      "lastInteractionDaysAgo": 9,
+      "summary": "Closed-won 14-seat annual deal; migrating historical pitch notes from Notion.",
+      "closedReason": "Selected over heavier CRM options for rapid team adoption and MCP readiness.",
+      "contact": {
+        "id": "CT-2024",
+        "name": "Lucas Meyer",
+        "role": "Co-Founder",
+        "email": "lucas@slatehousecreative.com",
+        "phone": "+1 (512) 901-3348",
+        "location": "Austin, TX"
+      },
+      "notes": [
+        {
+          "daysAgo": 81,
+          "time": "14:00",
+          "author": "Maya Lin",
+          "content": "Discovery with Lucas Meyer. Co-founders wanted clear deal-stage totals without hiring a RevOps administrator."
+        },
+        {
+          "daysAgo": 37,
+          "time": "11:45",
+          "author": "Maya Lin",
+          "content": "Reviewed proposal and annual billing terms. Lucas confirmed Q4 budget sign-off."
+        },
+        {
+          "daysAgo": 9,
+          "time": "16:00",
+          "author": "Maya Lin",
+          "content": "Signed $48,000 order form and confirmed transition to Won stage."
+        }
+      ],
+      "followUps": [
+        {
+          "description": "Verify Slatehouse Creative initial contact import",
+          "dueDelta": -6,
+          "completed": true,
+          "completedDaysAgo": 6,
+          "source": "manual"
+        }
+      ]
+    },
+    {
+      "id": "DL-1025",
+      "agencyName": "Pulsepoint Media",
+      "website": "pulsepointmedia.co",
+      "vertical": "Social & Influencer Agency",
+      "teamSize": "60 people",
+      "location": "Miami, FL",
+      "value": 39000,
+      "stage": "lost",
+      "priority": "low",
+      "owner": "Rohan Kapoor",
+      "createdDaysAgo": 87,
+      "lastInteractionDaysAgo": 16,
+      "summary": "Closed-lost after parent holding company mandated consolidating onto an existing enterprise CRM suite.",
+      "closedReason": "Holding company standardized all subsidiaries on existing Salesforce Enterprise contract.",
+      "contact": {
+        "id": "CT-2025",
+        "name": "Olivia Grant",
+        "role": "Head of Growth",
+        "email": "olivia@pulsepointmedia.co",
+        "phone": "+1 (305) 689-2410",
+        "location": "Miami, FL"
+      },
+      "notes": [
+        {
+          "daysAgo": 85,
+          "time": "13:15",
+          "author": "Rohan Kapoor",
+          "content": "Initial evaluation with Olivia Grant. Strong interest from her growth pod in replacing manual follow-up spreadsheets."
+        },
+        {
+          "daysAgo": 45,
+          "time": "10:30",
+          "author": "Rohan Kapoor",
+          "content": "Submitted $39,000 proposal. Olivia flagged that their new parent group is auditing software vendors across all acquired agencies."
+        },
+        {
+          "daysAgo": 16,
+          "time": "15:50",
+          "author": "Rohan Kapoor",
+          "content": "Olivia let us know parent holding company mandated Salesforce consolidation for FY27. Confirmed moving deal to Lost; stay in touch if policy changes."
+        }
+      ],
+      "followUps": []
+    }
+  ],
+  "extra_contacts": [
+    {
+      "id": "CT-2026",
+      "name": "Nadia Patel",
+      "role": "Head of BD Operations",
+      "agencyName": "BrightWave Agency",
+      "email": "nadia.patel@brightwaveagency.com",
+      "phone": "+1 (415) 629-4822",
+      "dealId": "DL-1012",
+      "location": "San Francisco, CA",
+      "lastInteractionDaysAgo": 12
+    },
+    {
+      "id": "CT-2027",
+      "name": "Jordan Ellis",
+      "role": "VP of Client Strategy",
+      "agencyName": "Summit Demand Agency",
+      "email": "jordan.ellis@summitdemand.io",
+      "phone": "+1 (212) 890-5541",
+      "dealId": "DL-1017",
+      "location": "New York, NY",
+      "lastInteractionDaysAgo": 14
+    },
+    {
+      "id": "CT-2028",
+      "name": "Sonia Verma",
+      "role": "Operations Lead",
+      "agencyName": "PixelCraft Studio",
+      "email": "sonia@pixelcraftstudio.io",
+      "phone": "+1 (646) 814-2948",
+      "dealId": "DL-1007",
+      "location": "New York, NY",
+      "lastInteractionDaysAgo": 21
+    }
+  ]
+}

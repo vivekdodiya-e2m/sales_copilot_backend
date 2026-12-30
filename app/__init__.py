@@ -1,0 +1,1 @@
+"""SalesPilot FastAPI backend package."""
