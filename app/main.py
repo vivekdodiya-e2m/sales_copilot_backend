@@ -7,7 +7,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import auth, contacts, deals, followups, health, workspace
+from app.api import auth, contacts, deals, followups, health, mcp_admin, mcp_server, workspace
 from app.config import get_settings
 
 logging.basicConfig(
@@ -57,6 +57,8 @@ app.include_router(deals.router)
 app.include_router(contacts.router)
 app.include_router(followups.router)
 app.include_router(workspace.router)
+app.include_router(mcp_admin.router)
+app.include_router(mcp_server.router)
 
 
 @app.get("/")
