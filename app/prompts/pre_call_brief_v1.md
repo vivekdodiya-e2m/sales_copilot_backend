@@ -1,7 +1,7 @@
 ---
 version: pre_call_brief_v1
 purpose: Synthesize grounded pre-call talking points and risk flags from deterministic CRM records.
-model_default: qwen-3.8-27b
+model_default: openai/gpt-oss-20b
 output_format: strict_json_schema
 ---
 

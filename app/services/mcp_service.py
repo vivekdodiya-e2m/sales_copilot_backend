@@ -150,7 +150,7 @@ MCP_TOOL_CATALOG: list[dict[str, Any]] = [
             "outstanding_followups": [],
             "recent_notes": [],
             "ai_insights": {
-                "mode": "cerebras",
+                "mode": "groq",
                 "executive_summary": "BrightWave Agency is in proposal stage with pricing approved in principle.",
                 "talking_points": ["Review MSA redlines", "Confirm MCP token rotation flow"],
                 "risk_flags": ["Security & data retention addendum is overdue"],
@@ -308,7 +308,7 @@ async def execute_mcp_tool(
     raw_arguments: dict[str, Any] | None,
     caller_label: str = "MCP Client",
 ) -> dict[str, Any]:
-    """Execute one of the 4 live MCP tools against PostgreSQL + pgvector + Cerebras AI."""
+    """Execute one of the 4 live MCP tools against PostgreSQL + pgvector + Groq AI."""
     started = time.perf_counter()
     args: dict[str, Any] = {}
     for k, v in (raw_arguments or {}).items():

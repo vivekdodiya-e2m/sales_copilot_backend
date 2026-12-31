@@ -832,21 +832,21 @@ def build_pre_call_brief_facts(db: Session, workspace_id: str, deal_id: str) -> 
     }
 
 
-def get_ai_usage_summary(db: Session, workspace_id: str, configured_model: str, cerebras_configured: bool) -> dict[str, Any]:
+def get_ai_usage_summary(db: Session, workspace_id: str, configured_model: str, groq_configured: bool) -> dict[str, Any]:
     rows = db.query(AiUsageLog).filter(AiUsageLog.workspace_id == workspace_id).all()
     total_calls = len(rows)
-    cerebras_calls = sum(1 for r in rows if r.provider == "cerebras")
+    groq_calls = sum(1 for r in rows if r.provider == "groq")
     fallback_calls = sum(1 for r in rows if r.provider == "fallback")
     total_tokens = sum(r.total_tokens for r in rows)
     total_cost = round(sum(r.estimated_cost_usd for r in rows), 6)
     avg_latency = int(sum(r.latency_ms for r in rows) / total_calls) if total_calls else 0
     return {
         "totalCalls": total_calls,
-        "cerebrasCalls": cerebras_calls,
+        "groqCalls": groq_calls,
         "fallbackCalls": fallback_calls,
         "totalTokens": total_tokens,
         "totalEstimatedCostUsd": total_cost,
         "avgLatencyMs": avg_latency,
         "configuredModel": configured_model,
-        "cerebrasConfigured": cerebras_configured,
+        "groqConfigured": groq_configured,
     }

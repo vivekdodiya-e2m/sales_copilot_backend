@@ -31,8 +31,8 @@ def health_check(db: Session = Depends(get_db)) -> dict:
         "timestamp": datetime.now(UTC).isoformat(),
         "database": db_status,
         "ai": {
-            "provider": "cerebras",
-            "model": settings.cerebras_model,
-            "configured": bool(settings.cerebras_api_key.strip()),
+            "provider": "groq",
+            "model": settings.groq_model,
+            "configured": bool(settings.groq_api_key.strip()),
         },
     }

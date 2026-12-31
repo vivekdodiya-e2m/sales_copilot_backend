@@ -30,8 +30,8 @@ jobs:
       JWT_SECRET_KEY: ci-test-jwt-secret-key-at-least-32-bytes-long
       DEMO_USER_EMAIL: ananya@salespilot.io
       DEMO_USER_PASSWORD: SalesPilotDemo2026!
-      CEREBRAS_API_KEY: ""
-      CEREBRAS_MODEL: qwen-3.8-27b
+      GROQ_API_KEY: ""
+      GROQ_MODEL: openai/gpt-oss-20b
 
     steps:
       - name: Checkout repository

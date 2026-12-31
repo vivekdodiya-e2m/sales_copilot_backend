@@ -232,7 +232,7 @@ class ExtractNoteResponse(BaseModel):
     dealId: str
     agencyName: str
     persisted: bool = False
-    extractionMode: Literal["cerebras", "fallback"]
+    extractionMode: Literal["groq", "fallback"]
     model: str
     promptVersion: str
     latencyMs: int
@@ -304,13 +304,13 @@ class ActivityEventOut(BaseModel):
 
 class AiUsageSummaryOut(BaseModel):
     totalCalls: int
-    cerebrasCalls: int
+    groqCalls: int
     fallbackCalls: int
     totalTokens: int
     totalEstimatedCostUsd: float
     avgLatencyMs: int
     configuredModel: str
-    cerebrasConfigured: bool
+    groqConfigured: bool
 
 
 # ---------------------------------------------------------------------------

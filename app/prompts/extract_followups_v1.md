@@ -1,7 +1,7 @@
 ---
 version: extract_followups_v1
 purpose: Extract concrete sales follow-up action items and ISO due dates from plain-English agency call notes.
-model_default: qwen-3.8-27b
+model_default: openai/gpt-oss-20b
 output_format: strict_json_schema
 ---
 

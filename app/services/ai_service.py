@@ -9,7 +9,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
-from cerebras.cloud.sdk import APIError, APITimeoutError, AsyncCerebras, RateLimitError
+from groq import APIError, APITimeoutError, AsyncGroq, BadRequestError, RateLimitError
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
@@ -216,7 +216,7 @@ def deterministic_extract_followups(
     primary_contact_name: str,
     deal_owner: str,
 ) -> list[AiExtractedFollowUpItem]:
-    """Deterministic fallback extractor used when CEREBRAS_API_KEY is unset or API fails."""
+    """Deterministic fallback extractor used when GROQ_API_KEY is unset or API fails."""
     text = note_content.strip()
     if not text:
         return []
@@ -294,8 +294,8 @@ def deterministic_extract_followups(
 
 def _estimate_cost_usd(prompt_tokens: int, completion_tokens: int) -> float:
     settings = get_settings()
-    in_cost = (prompt_tokens / 1_000_000.0) * settings.cerebras_input_cost_per_1m_usd
-    out_cost = (completion_tokens / 1_000_000.0) * settings.cerebras_output_cost_per_1m_usd
+    in_cost = (prompt_tokens / 1_000_000.0) * settings.groq_input_cost_per_1m_usd
+    out_cost = (completion_tokens / 1_000_000.0) * settings.groq_output_cost_per_1m_usd
     return round(in_cost + out_cost, 6)
 
 
@@ -314,7 +314,7 @@ def _record_usage(
     status: str,
     error_message: str | None = None,
 ) -> float:
-    cost = _estimate_cost_usd(prompt_tokens, completion_tokens) if provider == "cerebras" else 0.0
+    cost = _estimate_cost_usd(prompt_tokens, completion_tokens) if provider == "groq" else 0.0
     log = AiUsageLog(
         id=f"AI-{uuid.uuid4().hex[:12]}",
         workspace_id=workspace_id,
@@ -336,58 +336,110 @@ def _record_usage(
     return cost
 
 
-async def _call_cerebras_structured(
+async def _call_groq_structured(
     *,
     system_prompt: str,
     user_prompt: str,
     schema_name: str,
     json_schema: dict[str, Any],
 ) -> tuple[str, int, int]:
-    """Call Cerebras Cloud SDK asynchronously with strict JSON schema & bounded retries."""
+    """
+    Call Groq Python SDK asynchronously with strict JSON schema & bounded retries.
+    Automatically downgrades to `json_object` mode if the configured Groq model does
+    not support strict `json_schema` constrained decoding.
+    """
     settings = get_settings()
-    client = AsyncCerebras(
-        api_key=settings.cerebras_api_key,
+    client = AsyncGroq(
+        api_key=settings.groq_api_key,
         timeout=settings.ai_request_timeout_seconds,
     )
 
     last_error: Exception | None = None
     attempts = max(1, settings.ai_max_retries)
+    use_json_schema = True
 
     for attempt in range(attempts):
+        response_format: dict[str, Any] = (
+            {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": schema_name,
+                    "strict": True,
+                    "schema": json_schema,
+                },
+            }
+            if use_json_schema
+            else {"type": "json_object"}
+        )
         try:
             response = await client.chat.completions.create(
-                model=settings.cerebras_model,
+                model=settings.groq_model,
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},
                 ],
                 temperature=0.1,
                 max_completion_tokens=800,
-                response_format={
-                    "type": "json_schema",
-                    "json_schema": {
-                        "name": schema_name,
-                        "strict": True,
-                        "schema": json_schema,
-                    },
-                },
+                response_format=response_format,
             )
             content = response.choices[0].message.content or "{}"
             usage = getattr(response, "usage", None)
             prompt_tokens = int(getattr(usage, "prompt_tokens", 0) or 0)
             completion_tokens = int(getattr(usage, "completion_tokens", 0) or 0)
             return _strip_model_wrapping(content), prompt_tokens, completion_tokens
+        except BadRequestError as exc:
+            # Models like llama-3.3-70b-versatile may reject json_schema; retry immediately with json_object
+            if use_json_schema and (
+                "json_schema" in str(exc).lower() or "response_format" in str(exc).lower()
+            ):
+                logger.info(
+                    "Model %s does not support strict json_schema on Groq; retrying with json_object.",
+                    settings.groq_model,
+                )
+                use_json_schema = False
+                try:
+                    response = await client.chat.completions.create(
+                        model=settings.groq_model,
+                        messages=[
+                            {"role": "system", "content": system_prompt},
+                            {"role": "user", "content": user_prompt},
+                        ],
+                        temperature=0.1,
+                        max_completion_tokens=800,
+                        response_format={"type": "json_object"},
+                    )
+                    content = response.choices[0].message.content or "{}"
+                    usage = getattr(response, "usage", None)
+                    prompt_tokens = int(getattr(usage, "prompt_tokens", 0) or 0)
+                    completion_tokens = int(getattr(usage, "completion_tokens", 0) or 0)
+                    return _strip_model_wrapping(content), prompt_tokens, completion_tokens
+                except Exception as retry_exc:
+                    last_error = retry_exc
+                    logger.warning(
+                        "Groq json_object retry failed (%s): %s",
+                        type(retry_exc).__name__,
+                        retry_exc,
+                    )
+                    continue
+            last_error = exc
+            logger.warning(
+                "Groq inference attempt %d/%d bad request (%s): %s",
+                attempt + 1,
+                attempts,
+                type(exc).__name__,
+                exc,
+            )
         except (APITimeoutError, RateLimitError, APIError, Exception) as exc:
             last_error = exc
             logger.warning(
-                "Cerebras inference attempt %d/%d failed (%s): %s",
+                "Groq inference attempt %d/%d failed (%s): %s",
                 attempt + 1,
                 attempts,
                 type(exc).__name__,
                 exc,
             )
 
-    raise RuntimeError(f"Cerebras inference failed after {attempts} attempts: {last_error}")
+    raise RuntimeError(f"Groq inference failed after {attempts} attempts: {last_error}")
 
 
 async def extract_followups_with_ai(
@@ -401,7 +453,7 @@ async def extract_followups_with_ai(
     note_content: str,
 ) -> dict[str, Any]:
     """
-    Extract follow-ups from plain-English call notes using Cerebras (qwen-3.8-27b)
+    Extract follow-ups from plain-English call notes using Groq (default: openai/gpt-oss-20b)
     with Pydantic schema validation, deduplication, date clamping, and deterministic fallback.
     """
     settings = get_settings()
@@ -424,9 +476,9 @@ async def extract_followups_with_ai(
     started = time.perf_counter()
     warning: str | None = None
 
-    if settings.cerebras_api_key.strip():
+    if settings.groq_api_key.strip():
         try:
-            raw_json, prompt_tokens, completion_tokens = await _call_cerebras_structured(
+            raw_json, prompt_tokens, completion_tokens = await _call_groq_structured(
                 system_prompt=system_prompt,
                 user_prompt=user_prompt,
                 schema_name="followup_extraction",
@@ -457,8 +509,8 @@ async def extract_followups_with_ai(
                 workspace_id=workspace_id,
                 deal_id=deal_id,
                 operation="extract_followups",
-                provider="cerebras",
-                model=settings.cerebras_model,
+                provider="groq",
+                model=settings.groq_model,
                 prompt_version=prompt_version,
                 prompt_tokens=prompt_tokens,
                 completion_tokens=completion_tokens,
@@ -467,8 +519,8 @@ async def extract_followups_with_ai(
             )
             return {
                 "items": validated,
-                "extraction_mode": "cerebras",
-                "model": settings.cerebras_model,
+                "extraction_mode": "groq",
+                "model": settings.groq_model,
                 "prompt_version": prompt_version,
                 "latency_ms": latency_ms,
                 "estimated_cost_usd": cost_usd,
@@ -476,7 +528,7 @@ async def extract_followups_with_ai(
             }
         except (ValidationError, json.JSONDecodeError, RuntimeError, Exception) as exc:
             warning = (
-                "Cerebras AI extraction was unavailable or returned invalid schema; "
+                "Groq AI extraction was unavailable or returned invalid schema; "
                 "used validated rule-based fallback extractor."
             )
             logger.warning("Falling back to deterministic extractor: %s", exc)
@@ -485,10 +537,10 @@ async def extract_followups_with_ai(
             err_msg = None
     else:
         warning = (
-            "CEREBRAS_API_KEY is not configured; using deterministic fallback extractor. "
-            "Set CEREBRAS_API_KEY in .env to enable live qwen-3.8-27b extraction."
+            "GROQ_API_KEY is not configured; using deterministic fallback extractor. "
+            f"Set GROQ_API_KEY in .env to enable live {settings.groq_model} extraction."
         )
-        err_msg = "CEREBRAS_API_KEY not configured"
+        err_msg = "GROQ_API_KEY not configured"
 
     fallback_items = deterministic_extract_followups(
         note_content=note_content,
@@ -531,15 +583,15 @@ async def generate_pre_call_talking_points(
 ) -> dict[str, Any]:
     """
     Generate concise AI talking points grounded ONLY in verified PostgreSQL CRM facts.
-    Falls back to deterministic structured talking points if Cerebras is unset or unavailable.
+    Falls back to deterministic structured talking points if Groq is unset or unavailable.
     """
     settings = get_settings()
     prompt_version, system_prompt = load_prompt_file("pre_call_brief_v1.md")
     started = time.perf_counter()
 
-    if settings.cerebras_api_key.strip():
+    if settings.groq_api_key.strip():
         try:
-            raw_json, prompt_tokens, completion_tokens = await _call_cerebras_structured(
+            raw_json, prompt_tokens, completion_tokens = await _call_groq_structured(
                 system_prompt=system_prompt,
                 user_prompt=f"Verified CRM Facts:\n{json.dumps(brief_facts, indent=2)}",
                 schema_name="pre_call_brief",
@@ -552,8 +604,8 @@ async def generate_pre_call_talking_points(
                 workspace_id=workspace_id,
                 deal_id=deal_id,
                 operation="pre_call_brief",
-                provider="cerebras",
-                model=settings.cerebras_model,
+                provider="groq",
+                model=settings.groq_model,
                 prompt_version=prompt_version,
                 prompt_tokens=prompt_tokens,
                 completion_tokens=completion_tokens,
@@ -561,8 +613,8 @@ async def generate_pre_call_talking_points(
                 status="success",
             )
             return {
-                "mode": "cerebras",
-                "model": settings.cerebras_model,
+                "mode": "groq",
+                "model": settings.groq_model,
                 "prompt_version": prompt_version,
                 "estimated_cost_usd": cost_usd,
                 "executive_summary": parsed.executive_summary,
@@ -573,7 +625,7 @@ async def generate_pre_call_talking_points(
             logger.warning("Pre-call brief AI failed, using deterministic synthesis: %s", exc)
             err_msg = str(exc)[:400]
     else:
-        err_msg = "CEREBRAS_API_KEY not configured"
+        err_msg = "GROQ_API_KEY not configured"
 
     # Deterministic fallback grounded directly in brief_facts
     agency = brief_facts.get("agency", "the agency")

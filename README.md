@@ -1,8 +1,8 @@
-# SalesPilot Backend — FastAPI CRM API, Cerebras AI & Streamable HTTP MCP Server
+# SalesPilot Backend — FastAPI CRM API, Groq AI & Streamable HTTP MCP Server
 
 Backend repository for **SalesPilot**, a B2B agency sales pipeline CRM paired with a live **Model Context Protocol (MCP)** Streamable HTTP server for Claude Desktop and compatible AI clients.
 
-> **Polyrepo Architecture:** This repository ([`sales_copilot_backend`](https://github.com/vivekdodiya-e2m/sales_copilot_backend)) owns the FastAPI server, PostgreSQL + `pgvector` schema, Alembic migrations, idempotent seed loader, Cerebras (`qwen-3.8-27b`) AI services, and Streamable HTTP `/mcp` server. The React + TypeScript web UI lives in the companion repository [**`sales_copilot_frontend`**](https://github.com/vivekdodiya-e2m/sales_copilot_frontend).
+> **Polyrepo Architecture:** This repository ([`sales_copilot_backend`](https://github.com/vivekdodiya-e2m/sales_copilot_backend)) owns the FastAPI server, PostgreSQL + `pgvector` schema, Alembic migrations, idempotent seed loader, Groq (`openai/gpt-oss-20b`) AI services, and Streamable HTTP `/mcp` server. The React + TypeScript web UI lives in the companion repository [**`sales_copilot_frontend`**](https://github.com/vivekdodiya-e2m/sales_copilot_frontend).
 
 ---
 
@@ -26,7 +26,7 @@ Backend repository for **SalesPilot**, a B2B agency sales pipeline CRM paired wi
 ### Backend + PostgreSQL (`pgvector`) standalone
 ```bash
 cp .env.example .env
-# Optional: set CEREBRAS_API_KEY in .env (runs validated fallback if left blank)
+# Optional: set GROQ_API_KEY in .env (runs validated fallback if left blank)
 docker compose up --build
 ```
 
@@ -41,11 +41,11 @@ On startup, `entrypoint.sh` waits for PostgreSQL, runs `alembic upgrade head`, e
 
 ## Core API & MCP Endpoints
 
-- `GET /health` — Deployment health check (DB connectivity, `pgvector` status, Cerebras config)
+- `GET /health` — Deployment health check (DB connectivity, `pgvector` status, Groq config)
 - `POST /v1/auth/login`, `GET /v1/auth/me`, `POST /v1/auth/logout` — JWT session auth
 - `GET/POST /v1/deals`, `GET/PATCH /v1/deals/{deal_id}` — Agency deals + hybrid `pgvector` search
 - `PATCH /v1/deals/{deal_id}/stage` — Stage moves (enforces `confirmed=true` for Won/Lost via HTTP `409`)
-- `POST /v1/deals/{deal_id}/notes/extract` — Cerebras (`qwen-3.8-27b`) structured extraction staged as `persisted: false`
+- `POST /v1/deals/{deal_id}/notes/extract` — Groq (`openai/gpt-oss-20b`) structured extraction staged as `persisted: false`
 - `POST /v1/deals/{deal_id}/notes` — Human-confirmed persistence of note + follow-ups + embeddings
 - `POST /v1/deals/{deal_id}/pre-call-brief` — Deterministic CRM facts + grounded AI talking points
 - `GET/POST /v1/contacts`, `GET/POST/PATCH /v1/followups` — Contacts (duplicate-name disambiguation) & Follow-ups
@@ -73,8 +73,8 @@ Never commit `.env` or secrets to Git. Set locally in `.env` and in Railway Vari
 - `JWT_ACCESS_TOKEN_EXPIRE_MINUTES`
 - `DEMO_USER_EMAIL`
 - `DEMO_USER_PASSWORD`
-- `CEREBRAS_API_KEY`
-- `CEREBRAS_MODEL`
+- `GROQ_API_KEY`
+- `GROQ_MODEL`
 - `AI_REQUEST_TIMEOUT_SECONDS`
 - `AI_MAX_RETRIES`
 - `EMBEDDING_API_KEY` *(optional; defaults to built-in 384-dim `pgvector` vectorizer)*
@@ -213,7 +213,7 @@ erDiagram
 sales_copilot_backend/
 ├── app/
 │   ├── api/            # REST routes (/v1/*, /health) & Streamable HTTP MCP (/mcp)
-│   ├── services/       # Business logic, auth, Cerebras AI, pgvector embeddings, MCP
+│   ├── services/       # Business logic, auth, Groq AI, pgvector embeddings, MCP
 │   ├── models/         # SQLAlchemy 2.0 ORM models & Pydantic v2 schemas
 │   └── prompts/        # Versioned prompt files (extract_followups_v1.md, pre_call_brief_v1.md)
 ├── migrations/         # Alembic migrations (0001_initial_schema.py)
@@ -246,4 +246,4 @@ pytest -v
 
 1. Create a Railway project and provision **PostgreSQL (`pgvector`)**.
 2. Connect this GitHub repository ([`sales_copilot_backend`](https://github.com/vivekdodiya-e2m/sales_copilot_backend)) with Root Directory `.` — Railway automatically uses `railway.toml` (`Dockerfile`) and monitors `/health`.
-3. Configure environment variables (`DATABASE_URL`, `JWT_SECRET_KEY`, `CEREBRAS_API_KEY`, `CEREBRAS_MODEL=qwen-3.8-27b`, `PUBLIC_API_URL`, `CORS_ORIGINS=https://<your-vercel-domain>`, `AUTO_SEED=true`).
+3. Configure environment variables (`DATABASE_URL`, `JWT_SECRET_KEY`, `GROQ_API_KEY`, `GROQ_MODEL=openai/gpt-oss-20b`, `PUBLIC_API_URL`, `CORS_ORIGINS=https://<your-vercel-domain>`, `AUTO_SEED=true`).

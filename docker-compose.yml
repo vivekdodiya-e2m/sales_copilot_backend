@@ -36,8 +36,8 @@ services:
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:-local-docker-dev-jwt-secret-change-in-prod-32bytes}
       DEMO_USER_EMAIL: ${DEMO_USER_EMAIL:-ananya@salespilot.io}
       DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:-SalesPilotDemo2026!}
-      CEREBRAS_API_KEY: ${CEREBRAS_API_KEY:-}
-      CEREBRAS_MODEL: ${CEREBRAS_MODEL:-qwen-3.8-27b}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
       AI_REQUEST_TIMEOUT_SECONDS: ${AI_REQUEST_TIMEOUT_SECONDS:-15}
       AI_MAX_RETRIES: ${AI_MAX_RETRIES:-2}
       EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
