@@ -1,11 +1,11 @@
-# Architectural & Engineering Decisions — SalesPilot Backend (`sales-copilot-backend`)
+# Architectural & Engineering Decisions — SalesPilot Backend (`sales_copilot_backend`)
 
 ## 1. What I built (2-3 lines)
-SalesPilot Backend is a standalone FastAPI + PostgreSQL (`pgvector`) API and live Streamable HTTP Model Context Protocol (MCP) server powering the SalesPilot B2B agency CRM (`sales-copilot-frontend`). It manages agency deals, contacts, chronological call notes, follow-ups, Cerebras (`qwen-3.8-27b`) structured AI extraction, hybrid `pgvector` search, and server-enforced human-in-the-loop confirmation gates.
+SalesPilot Backend is a standalone FastAPI + PostgreSQL (`pgvector`) API and live Streamable HTTP Model Context Protocol (MCP) server powering the SalesPilot B2B agency CRM ([`sales_copilot_frontend`](https://github.com/vivekdodiya-e2m/sales_copilot_frontend)). It manages agency deals, contacts, chronological call notes, follow-ups, Cerebras (`qwen-3.8-27b`) structured AI extraction, hybrid `pgvector` search, and server-enforced human-in-the-loop confirmation gates.
 
 ## 2. Why this approach
-- **Polyrepo split (`sales-copilot-backend` + `sales-copilot-frontend`)**: Keeps server secrets, Python/PostgreSQL/Alembic/MCP dependencies, Railway deployments, and backend CI completely isolated from the React/Vite/Vercel frontend lifecycle. Both services communicate strictly over versioned REST (`/v1/*`) and JSON-RPC 2.0 (`/mcp`) contracts.
-- **Bundling `seed/` inside `sales-copilot-backend`**: Keeps Alembic migrations, idempotent seed loading, demo reset, and `pytest` fixtures 100% self-contained in this repository with zero cross-repo file references.
+- **Polyrepo split (`sales_copilot_backend` + `sales_copilot_frontend`)**: Keeps server secrets, Python/PostgreSQL/Alembic/MCP dependencies, Railway deployments, and backend CI completely isolated from the React/Vite/Vercel frontend lifecycle. Both services communicate strictly over versioned REST (`/v1/*`) and JSON-RPC 2.0 (`/mcp`) contracts.
+- **Bundling `seed/` inside `sales_copilot_backend`**: Keeps Alembic migrations, idempotent seed loading, demo reset, and `pytest` fixtures 100% self-contained in this repository with zero cross-repo file references.
 - **Cerebras Cloud SDK (`qwen-3.8-27b`) with strict JSON Schema output**: Considered OpenAI GPT-4o and Claude directly; chose Cerebras `qwen-3.8-27b` for sub-second structured extraction latency, backed by Pydantic v2 validation, date clamping, cost logging, and a deterministic fallback extractor if `CEREBRAS_API_KEY` is unset or times out.
 - **`pgvector` inside PostgreSQL**: Avoids split-brain sync with an external vector DB; 384-dim embeddings live transactionally on `deals` and `deal_notes` with HNSW cosine indexes (`vector_cosine_ops`).
 - **Two-phase `pending_confirmations` table**: AI/MCP writes (`log_call_note`) never persist directly to `deal_notes` or `follow_ups`; they stage a confirmation row (`persisted: false`) until explicitly approved.
@@ -40,9 +40,9 @@ SalesPilot Backend is a standalone FastAPI + PostgreSQL (`pgvector`) API and liv
 - Cerebras timeouts (`15s`, `2` retries) or invalid output fall back cleanly to the deterministic rule-based extractor with a warning banner.
 
 ## 6. Architecture and deployment
-- **This repo (`sales-copilot-backend`)**: FastAPI + Uvicorn + PostgreSQL (`pgvector`) in Docker (`Dockerfile`, `docker-compose.yml`), deployed on **Railway** via `railway.toml` (Root Directory `.`, `/health` check).
-- **Companion repo (`sales-copilot-frontend`)**: React 18 + Vite SPA deployed on **Vercel** (`vercel.json`, Root Directory `.`), pointing `VITE_API_BASE_URL` to this Railway backend URL.
-- **Local full-stack**: `docker compose up --build` starts DB + backend; `docker compose --profile fullstack up --build` also launches the sibling `../sales-copilot-frontend` container.
+- **This repo (`sales_copilot_backend`)**: FastAPI + Uvicorn + PostgreSQL (`pgvector`) in Docker (`Dockerfile`, `docker-compose.yml`), deployed on **Railway** via `railway.toml` (Root Directory `.`, `/health` check).
+- **Companion repo (`sales_copilot_frontend`)**: React 18 + Vite SPA deployed on **Vercel** (`vercel.json`, Root Directory `.`), pointing `VITE_API_BASE_URL` to this Railway backend URL.
+- **Local full-stack**: `docker compose up --build` starts DB + backend; `docker compose --profile fullstack up --build` also launches the sibling `../sales_copilot_frontend` container.
 
 ## 7. Cost and limits
 - **Cerebras `qwen-3.8-27b`** (est. \$0.60 / 1M input & output tokens):

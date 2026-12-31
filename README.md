@@ -2,7 +2,7 @@
 
 Backend repository for **SalesPilot**, a B2B agency sales pipeline CRM paired with a live **Model Context Protocol (MCP)** Streamable HTTP server for Claude Desktop and compatible AI clients.
 
-> **Polyrepo Architecture:** This repository owns the FastAPI server, PostgreSQL + `pgvector` schema, Alembic migrations, idempotent seed loader, Cerebras (`qwen-3.8-27b`) AI services, and Streamable HTTP `/mcp` server. The React + TypeScript web UI lives in the companion repository **`sales-copilot-frontend`**.
+> **Polyrepo Architecture:** This repository ([`sales_copilot_backend`](https://github.com/vivekdodiya-e2m/sales_copilot_backend)) owns the FastAPI server, PostgreSQL + `pgvector` schema, Alembic migrations, idempotent seed loader, Cerebras (`qwen-3.8-27b`) AI services, and Streamable HTTP `/mcp` server. The React + TypeScript web UI lives in the companion repository [**`sales_copilot_frontend`**](https://github.com/vivekdodiya-e2m/sales_copilot_frontend).
 
 ---
 
@@ -13,7 +13,7 @@ Backend repository for **SalesPilot**, a B2B agency sales pipeline CRM paired wi
 | API Root & OpenAPI Docs | Railway | *Deploy repo root via `railway.toml` and update `<BACKEND_URL>/docs`* |
 | Health Check | Railway | `<BACKEND_URL>/health` |
 | MCP Streamable HTTP | Railway | `<BACKEND_URL>/mcp` |
-| Companion Frontend UI | Vercel | *See `sales-copilot-frontend` README* |
+| Companion Frontend UI | Vercel | [GitHub: `sales_copilot_frontend`](https://github.com/vivekdodiya-e2m/sales_copilot_frontend) |
 
 ### Seeded Demo Admin Account
 - **Email**: `ananya@salespilot.io`
@@ -30,7 +30,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-### Full Stack (if `sales-copilot-frontend` is cloned as a sibling folder)
+### Full Stack (if `sales_copilot_frontend` is cloned as a sibling folder)
 ```bash
 docker compose --profile fullstack up --build
 ```
@@ -210,7 +210,7 @@ erDiagram
 ## Repository Layout
 
 ```text
-sales-copilot-backend/
+sales_copilot_backend/
 ├── app/
 │   ├── api/            # REST routes (/v1/*, /health) & Streamable HTTP MCP (/mcp)
 │   ├── services/       # Business logic, auth, Cerebras AI, pgvector embeddings, MCP
@@ -245,5 +245,5 @@ pytest -v
 ## Deploying to Railway
 
 1. Create a Railway project and provision **PostgreSQL (`pgvector`)**.
-2. Connect this GitHub repository (`sales-copilot-backend`) with Root Directory `.` — Railway automatically uses `railway.toml` (`Dockerfile`) and monitors `/health`.
+2. Connect this GitHub repository ([`sales_copilot_backend`](https://github.com/vivekdodiya-e2m/sales_copilot_backend)) with Root Directory `.` — Railway automatically uses `railway.toml` (`Dockerfile`) and monitors `/health`.
 3. Configure environment variables (`DATABASE_URL`, `JWT_SECRET_KEY`, `CEREBRAS_API_KEY`, `CEREBRAS_MODEL=qwen-3.8-27b`, `PUBLIC_API_URL`, `CORS_ORIGINS=https://<your-vercel-domain>`, `AUTO_SEED=true`).
