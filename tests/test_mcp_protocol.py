@@ -36,6 +36,7 @@ def test_mcp_initialize_and_tools_list(client: TestClient, mcp_headers: dict[str
         "get_pre_call_brief",
         "log_call_note",
         "list_due_followups",
+        "update_deal_stage",
     ]
 
 
@@ -202,3 +203,99 @@ def test_mcp_token_rotation_and_tool_toggles(
         json={"jsonrpc": "2.0", "id": 22, "method": "ping"},
     )
     assert new_call.status_code == 200
+
+
+def test_mcp_update_deal_stage_won_lost_waits_in_approval_queue(
+    client: TestClient, auth_headers: dict[str, str], mcp_headers: dict[str, str]
+):
+    # 1. Requesting Won via MCP stages an approval and does NOT mutate the deal yet
+    won_req = client.post(
+        "/mcp",
+        headers=mcp_headers,
+        json={
+            "jsonrpc": "2.0",
+            "id": 30,
+            "method": "tools/call",
+            "params": {
+                "name": "update_deal_stage",
+                "arguments": {
+                    "deal_id": "DL-1012",
+                    "new_stage": "won",
+                    "reason": "Signed 18-seat annual agreement after MSA sign-off.",
+                },
+            },
+        },
+    )
+    assert won_req.status_code == 200
+    won_data = won_req.json()["result"]["structuredContent"]
+    assert won_data["status"] == "confirmation_required"
+    assert won_data["persisted"] is False
+    assert won_data["proposed_stage"] == "won"
+    conf_id = won_data["confirmation_id"]
+    assert conf_id.startswith("CNF-")
+
+    # Deal stage must still be 'proposal' before approval
+    before = client.get("/v1/deals/DL-1012", headers=auth_headers).json()["deal"]
+    assert before["stage"] == "proposal"
+
+    # Staged approval appears in GET /v1/mcp/confirmations with kind='stage_change'
+    queue = client.get("/v1/mcp/confirmations", headers=auth_headers).json()
+    staged = next(p for p in queue if p["id"] == conf_id)
+    assert staged["kind"] == "stage_change"
+    assert staged["payload"]["proposedStage"] == "won"
+
+    # 2. Approving via confirm-stage updates DL-1012 to 'won' with closing reason
+    approved = client.post(
+        f"/v1/mcp/confirmations/{conf_id}/confirm-stage",
+        headers=auth_headers,
+        json={
+            "stage": "won",
+            "closedReason": "Signed 18-seat annual agreement after MSA sign-off.",
+        },
+    )
+    assert approved.status_code == 200
+    assert approved.json()["deal"]["stage"] == "won"
+    assert "Signed 18-seat" in approved.json()["deal"]["closedReason"]
+
+    # 3. Requesting Lost via MCP and dismissing leaves DL-1007 unchanged
+    lost_req = client.post(
+        "/mcp",
+        headers=mcp_headers,
+        json={
+            "jsonrpc": "2.0",
+            "id": 31,
+            "method": "tools/call",
+            "params": {
+                "name": "update_deal_stage",
+                "arguments": {
+                    "deal_id": "DL-1007",
+                    "new_stage": "lost",
+                    "reason": "Budget deferred to next quarter.",
+                },
+            },
+        },
+    )
+    lost_conf_id = lost_req.json()["result"]["structuredContent"]["confirmation_id"]
+    cancel = client.post(f"/v1/mcp/confirmations/{lost_conf_id}/cancel", headers=auth_headers)
+    assert cancel.status_code == 200
+    still_open = client.get("/v1/deals/DL-1007", headers=auth_headers).json()["deal"]
+    assert still_open["stage"] == "qualified"
+
+    # 4. Open stage transition via MCP succeeds directly
+    open_req = client.post(
+        "/mcp",
+        headers=mcp_headers,
+        json={
+            "jsonrpc": "2.0",
+            "id": 32,
+            "method": "tools/call",
+            "params": {
+                "name": "update_deal_stage",
+                "arguments": {"deal_id": "DL-1007", "new_stage": "proposal"},
+            },
+        },
+    )
+    open_data = open_req.json()["result"]["structuredContent"]
+    assert open_data["status"] == "updated"
+    assert open_data["persisted"] is True
+    assert open_data["stage"] == "proposal"
