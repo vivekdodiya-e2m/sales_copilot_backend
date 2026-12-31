@@ -22,7 +22,7 @@ app = FastAPI(
     version="1.0.0",
     description=(
         "B2B agency sales pipeline CRM backend with PostgreSQL + pgvector hybrid search, "
-        "Cerebras AI follow-up extraction, and Streamable HTTP Model Context Protocol (MCP) server."
+        "Groq AI follow-up extraction, and Streamable HTTP Model Context Protocol (MCP) server."
     ),
 )
 

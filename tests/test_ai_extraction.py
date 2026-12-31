@@ -57,10 +57,10 @@ def test_extract_note_stages_without_persisting_until_confirmed(
     assert len(after["followUps"]) == before_fus + len(extracted["extractedItems"])
 
 
-def test_cerebras_structured_output_validated_clamped_and_cost_logged(
+def test_groq_structured_output_validated_clamped_and_cost_logged(
     client: TestClient, auth_headers: dict[str, str], monkeypatch
 ):
-    # Simulate CEREBRAS_API_KEY configured and AsyncCerebras returning valid JSON + one out-of-range date + duplicate
+    # Simulate GROQ_API_KEY configured and AsyncGroq returning valid JSON + one out-of-range date + duplicate
     tomorrow = (date.today() + timedelta(days=1)).isoformat()
     fake_json = json.dumps(
         {
@@ -89,22 +89,22 @@ def test_cerebras_structured_output_validated_clamped_and_cost_logged(
 
     class FakeCompletions:
         async def create(self, **kwargs):
-            assert kwargs["model"] == "qwen-3.8-27b"
+            assert kwargs["model"] == "openai/gpt-oss-20b"
             assert kwargs["response_format"]["type"] == "json_schema"
             return SimpleNamespace(
                 choices=[SimpleNamespace(message=SimpleNamespace(content=f"<think>plan</think>\n{fake_json}"))],
                 usage=SimpleNamespace(prompt_tokens=320, completion_tokens=110),
             )
 
-    class FakeAsyncCerebras:
+    class FakeAsyncGroq:
         def __init__(self, api_key: str, timeout: float):
             self.chat = SimpleNamespace(completions=FakeCompletions())
 
     fake_settings = ai_service.get_settings().model_copy(
-        update={"cerebras_api_key": "csk-test-key-1234567890"}
+        update={"groq_api_key": "gsk_test_key_1234567890abcdef"}
     )
     monkeypatch.setattr(ai_service, "get_settings", lambda: fake_settings)
-    monkeypatch.setattr(ai_service, "AsyncCerebras", FakeAsyncCerebras)
+    monkeypatch.setattr(ai_service, "AsyncGroq", FakeAsyncGroq)
 
     resp = client.post(
         "/v1/deals/DL-1012/notes/extract",
@@ -113,36 +113,98 @@ def test_cerebras_structured_output_validated_clamped_and_cost_logged(
     )
     assert resp.status_code == 200
     body = resp.json()
-    assert body["extractionMode"] == "cerebras"
-    assert body["model"] == "qwen-3.8-27b"
+    assert body["extractionMode"] == "groq"
+    assert body["model"] == "openai/gpt-oss-20b"
     assert body["estimatedCostUsd"] > 0
     # Duplicate item was deduplicated -> 2 unique items remain
     assert len(body["extractedItems"]) == 2
     # Out-of-range 1999-01-01 was safely clamped to today
     assert body["extractedItems"][1]["dueDate"] == date.today().isoformat()
 
-    # Check AI usage accounting recorded the Cerebras call
+    # Check AI usage accounting recorded the Groq call
     usage = client.get("/v1/workspace/ai-usage", headers=auth_headers).json()
-    assert usage["cerebrasCalls"] >= 1
+    assert usage["groqCalls"] >= 1
     assert usage["totalTokens"] >= 430
 
 
-def test_cerebras_timeout_falls_back_gracefully(
+def test_groq_downgrades_to_json_object_when_model_rejects_json_schema(
+    client: TestClient, auth_headers: dict[str, str], monkeypatch
+):
+    import httpx
+
+    tomorrow = (date.today() + timedelta(days=1)).isoformat()
+    fake_json = json.dumps(
+        {
+            "items": [
+                {
+                    "description": "Share updated agency SLA tomorrow",
+                    "due_date": tomorrow,
+                    "contact_name": "Rahul Mehta",
+                    "assignee": "Ananya Menon",
+                }
+            ]
+        }
+    )
+    seen_formats: list[str] = []
+
+    class DowngradeCompletions:
+        async def create(self, **kwargs):
+            fmt = kwargs["response_format"]["type"]
+            seen_formats.append(fmt)
+            if fmt == "json_schema":
+                req = httpx.Request("POST", "https://api.groq.com/openai/v1/chat/completions")
+                resp = httpx.Response(400, request=req)
+                raise ai_service.BadRequestError(
+                    "json_schema response_format is not supported for this model",
+                    response=resp,
+                    body=None,
+                )
+            return SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content=fake_json))],
+                usage=SimpleNamespace(prompt_tokens=210, completion_tokens=75),
+            )
+
+    class DowngradeAsyncGroq:
+        def __init__(self, api_key: str, timeout: float):
+            self.chat = SimpleNamespace(completions=DowngradeCompletions())
+
+    fake_settings = ai_service.get_settings().model_copy(
+        update={
+            "groq_api_key": "gsk_test_key_1234567890abcdef",
+            "groq_model": "llama-3.3-70b-versatile",
+        }
+    )
+    monkeypatch.setattr(ai_service, "get_settings", lambda: fake_settings)
+    monkeypatch.setattr(ai_service, "AsyncGroq", DowngradeAsyncGroq)
+
+    resp = client.post(
+        "/v1/deals/DL-1012/notes/extract",
+        json={"noteContent": "Share updated agency SLA tomorrow with Rahul Mehta."},
+        headers=auth_headers,
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["extractionMode"] == "groq"
+    assert body["model"] == "llama-3.3-70b-versatile"
+    assert seen_formats == ["json_schema", "json_object"]
+
+
+def test_groq_timeout_falls_back_gracefully(
     client: TestClient, auth_headers: dict[str, str], monkeypatch
 ):
     class TimeoutCompletions:
         async def create(self, **kwargs):
-            raise TimeoutError("Simulated Cerebras API timeout")
+            raise TimeoutError("Simulated Groq API timeout")
 
-    class FailingAsyncCerebras:
+    class FailingAsyncGroq:
         def __init__(self, api_key: str, timeout: float):
             self.chat = SimpleNamespace(completions=TimeoutCompletions())
 
     fake_settings = ai_service.get_settings().model_copy(
-        update={"cerebras_api_key": "csk-test-key-1234567890", "ai_max_retries": 1}
+        update={"groq_api_key": "gsk_test_key_1234567890abcdef", "ai_max_retries": 1}
     )
     monkeypatch.setattr(ai_service, "get_settings", lambda: fake_settings)
-    monkeypatch.setattr(ai_service, "AsyncCerebras", FailingAsyncCerebras)
+    monkeypatch.setattr(ai_service, "AsyncGroq", FailingAsyncGroq)
 
     resp = client.post(
         "/v1/deals/DL-1007/notes/extract",

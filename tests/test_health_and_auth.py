@@ -11,8 +11,8 @@ def test_health_endpoint_returns_db_and_ai_status(client: TestClient):
     body = resp.json()
     assert body["status"] == "ok"
     assert body["database"]["connected"] is True
-    assert body["ai"]["provider"] == "cerebras"
-    assert body["ai"]["model"] == get_settings().cerebras_model
+    assert body["ai"]["provider"] == "groq"
+    assert body["ai"]["model"] == get_settings().groq_model
 
 
 def test_protected_routes_require_jwt(client: TestClient):

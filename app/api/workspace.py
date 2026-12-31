@@ -84,8 +84,8 @@ def workspace_bootstrap(
     ai_usage = get_ai_usage_summary(
         db,
         ws.id,
-        configured_model=settings.cerebras_model,
-        cerebras_configured=bool(settings.cerebras_api_key.strip()),
+        configured_model=settings.groq_model,
+        groq_configured=bool(settings.groq_api_key.strip()),
     )
     return {
         "deals": [serialize_deal(d) for d in deals],
@@ -155,8 +155,8 @@ def get_ai_usage(
     summary = get_ai_usage_summary(
         db,
         current_user.workspace_id,
-        configured_model=settings.cerebras_model,
-        cerebras_configured=bool(settings.cerebras_api_key.strip()),
+        configured_model=settings.groq_model,
+        groq_configured=bool(settings.groq_api_key.strip()),
     )
     return AiUsageSummaryOut(**summary)
 

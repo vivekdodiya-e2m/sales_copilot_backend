@@ -30,14 +30,14 @@ class Settings(BaseSettings):
     demo_user_email: str = "ananya@salespilot.io"
     demo_user_password: str = "SalesPilotDemo2026!"
 
-    # AI Inference (Cerebras Cloud SDK)
-    cerebras_api_key: str = ""
-    cerebras_model: str = "qwen-3.8-27b"
+    # AI Inference (Groq Python SDK)
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-20b"
     ai_request_timeout_seconds: float = 15.0
     ai_max_retries: int = 2
-    # Approximate Cerebras pricing per 1M tokens for cost estimation logging
-    cerebras_input_cost_per_1m_usd: float = 0.60
-    cerebras_output_cost_per_1m_usd: float = 0.60
+    # Approximate Groq pricing per 1M tokens for cost estimation logging
+    groq_input_cost_per_1m_usd: float = 0.17
+    groq_output_cost_per_1m_usd: float = 0.36
 
     # Optional external embedding API (defaults to built-in 384-dim pgvector vectorizer)
     embedding_api_key: str = ""
