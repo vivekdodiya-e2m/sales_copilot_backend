@@ -13,6 +13,8 @@ from app.services.ai_service import extract_followups_with_ai, generate_pre_call
 from app.services.crm_service import (
     build_pre_call_brief_facts,
     classify_followup_status,
+    get_deal_or_404,
+    move_deal_stage,
     push_activity,
     search_deals_hybrid,
 )
@@ -279,6 +281,75 @@ MCP_TOOL_CATALOG: list[dict[str, Any]] = [
             ],
         },
     },
+    {
+        "name": "update_deal_stage",
+        "description": (
+            "Move a deal to a new pipeline stage. Moving a deal to Won or Lost NEVER persists "
+            "immediately — it stages an approval request in SalesPilot for explicit human confirmation."
+        ),
+        "classification": "Write",
+        "requiresConfirmation": True,
+        "parameters": [
+            {
+                "name": "deal_id",
+                "label": "Deal ID",
+                "type": "string",
+                "required": True,
+                "description": "Unique identifier of the target deal (e.g. DL-1012).",
+                "example": "DL-1012",
+            },
+            {
+                "name": "new_stage",
+                "label": "New stage",
+                "type": "enum (lead | qualified | proposal | negotiation | won | lost)",
+                "required": True,
+                "description": "Target pipeline stage. Won and Lost require approval in SalesPilot before updating.",
+                "example": "won",
+            },
+            {
+                "name": "reason",
+                "label": "Closing summary / loss reason",
+                "type": "string",
+                "required": False,
+                "description": "Optional closing summary (for Won) or loss reason (for Lost).",
+                "example": "Signed 18-seat annual agreement after legal sign-off.",
+            },
+        ],
+        "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": ["deal_id", "new_stage"],
+            "additionalProperties": False,
+            "properties": {
+                "deal_id": {
+                    "type": "string",
+                    "pattern": "^DL-[0-9]+$",
+                    "description": "Unique SalesPilot deal identifier.",
+                },
+                "new_stage": {
+                    "type": "string",
+                    "enum": ["lead", "qualified", "proposal", "negotiation", "won", "lost"],
+                    "description": "Target sales stage. Won and Lost stage a pending approval.",
+                },
+                "reason": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "description": "Optional closing summary or loss reason.",
+                },
+            },
+        },
+        "exampleResponse": {
+            "status": "confirmation_required",
+            "persisted": False,
+            "confirmation_id": "CNF-4D8E1F2A90",
+            "deal_id": "DL-1012",
+            "agency": "BrightWave Agency",
+            "value_usd": 64000,
+            "current_stage": "proposal",
+            "proposed_stage": "won",
+            "reason": "Signed 18-seat annual agreement.",
+        },
+    },
 ]
 
 TOOL_BY_NAME = {t["name"]: t for t in MCP_TOOL_CATALOG}
@@ -308,7 +379,7 @@ async def execute_mcp_tool(
     raw_arguments: dict[str, Any] | None,
     caller_label: str = "MCP Client",
 ) -> dict[str, Any]:
-    """Execute one of the 4 live MCP tools against PostgreSQL + pgvector + Groq AI."""
+    """Execute one of the 5 live MCP tools against PostgreSQL + pgvector + Groq AI."""
     started = time.perf_counter()
     args: dict[str, Any] = {}
     for k, v in (raw_arguments or {}).items():
@@ -681,6 +752,130 @@ async def execute_mcp_tool(
                     }
                     for f in filtered
                 ],
+            },
+        )
+
+    if tool_name == "update_deal_stage":
+        deal_id = str(args.get("deal_id", "")).strip().upper()
+        new_stage = str(args.get("new_stage", "")).strip().lower()
+        reason = str(args.get("reason", "")).strip()
+        valid_stages = {"lead", "qualified", "proposal", "negotiation", "won", "lost"}
+
+        if not deal_id or new_stage not in valid_stages:
+            return finish(
+                "error",
+                {
+                    "error": {
+                        "code": "INVALID_ARGUMENT",
+                        "message": (
+                            'Both "deal_id" (e.g. DL-1012) and "new_stage" '
+                            "(lead | qualified | proposal | negotiation | won | lost) are required."
+                        ),
+                    }
+                },
+            )
+        if len(reason) > 1000:
+            return finish(
+                "error",
+                {
+                    "error": {
+                        "code": "PAYLOAD_TOO_LARGE",
+                        "message": '"reason" cannot exceed 1,000 characters.',
+                    }
+                },
+            )
+
+        try:
+            deal = get_deal_or_404(db, workspace.id, deal_id)
+        except Exception:
+            return finish(
+                "error",
+                {
+                    "error": {
+                        "code": "DEAL_NOT_FOUND",
+                        "message": f'No deal found with deal_id "{deal_id}".',
+                    }
+                },
+            )
+
+        if deal.stage == new_stage:
+            return finish(
+                "success",
+                {
+                    "status": "no_change",
+                    "persisted": False,
+                    "deal_id": deal.id,
+                    "agency": deal.agency_name,
+                    "stage": deal.stage,
+                    "message": f"{deal.agency_name} ({deal.id}) is already in {deal.stage} stage.",
+                },
+            )
+
+        # Won / Lost closing guardrail: stage in pending_confirmations instead of persisting directly
+        if new_stage in ("won", "lost") and workspace.require_won_lost_confirmation:
+            confirmation_id = f"CNF-{uuid.uuid4().hex[:10].upper()}"
+            staged = PendingConfirmation(
+                id=confirmation_id,
+                workspace_id=workspace.id,
+                kind="stage_change",
+                deal_id=deal.id,
+                source="mcp_claude",
+                status="pending",
+                extraction_mode="none",
+                created_by=caller_label,
+                payload={
+                    "dealId": deal.id,
+                    "agencyName": deal.agency_name,
+                    "currentStage": deal.stage,
+                    "proposedStage": new_stage,
+                    "dealValue": deal.value,
+                    "closedReason": reason,
+                },
+            )
+            db.add(staged)
+            db.commit()
+
+            return finish(
+                "confirmation_required",
+                {
+                    "status": "confirmation_required",
+                    "persisted": False,
+                    "confirmation_id": confirmation_id,
+                    "deal_id": deal.id,
+                    "agency": deal.agency_name,
+                    "value_usd": deal.value,
+                    "current_stage": deal.stage,
+                    "proposed_stage": new_stage,
+                    "reason": reason or None,
+                    "confirmation_policy": (
+                        f"Closing guardrail active: moving {deal.agency_name} ({deal.id}) to "
+                        f"{new_stage.upper()} requires human approval in SalesPilot (ID {confirmation_id}) "
+                        "before the stage is changed."
+                    ),
+                },
+            )
+
+        # Non-closed stage move applies immediately and records an audit event
+        old_stage = deal.stage
+        updated = move_deal_stage(
+            db,
+            workspace=workspace,
+            deal_id=deal.id,
+            new_stage=new_stage,  # type: ignore[arg-type]
+            closed_reason=reason or None,
+            confirmed=True,
+            via_mcp=True,
+        )
+        return finish(
+            "success",
+            {
+                "status": "updated",
+                "persisted": True,
+                "deal_id": updated.id,
+                "agency": updated.agency_name,
+                "previous_stage": old_stage,
+                "stage": updated.stage,
+                "value_usd": updated.value,
             },
         )
 

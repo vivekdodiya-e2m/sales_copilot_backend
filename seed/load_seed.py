@@ -48,6 +48,7 @@ MCP_TOOL_NAMES = (
     "get_pre_call_brief",
     "log_call_note",
     "list_due_followups",
+    "update_deal_stage",
 )
 
 

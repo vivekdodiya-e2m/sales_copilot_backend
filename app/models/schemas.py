@@ -10,7 +10,11 @@ DealPriority = Literal["high", "medium", "low"]
 NoteSource = Literal["manual", "mcp_claude"]
 FollowUpSource = Literal["manual", "ai_extracted", "mcp_claude"]
 McpToolName = Literal[
-    "search_deals", "get_pre_call_brief", "log_call_note", "list_due_followups"
+    "search_deals",
+    "get_pre_call_brief",
+    "log_call_note",
+    "list_due_followups",
+    "update_deal_stage",
 ]
 
 
@@ -384,3 +388,13 @@ class PendingConfirmationOut(BaseModel):
     payload: dict[str, Any]
     createdBy: str
     createdAt: str
+
+
+class ConfirmStageChangeRequest(BaseModel):
+    stage: DealStage | None = None
+    closedReason: str | None = Field(default=None, max_length=1000)
+
+
+class ConfirmStageChangeResponse(BaseModel):
+    confirmationId: str
+    deal: DealOut

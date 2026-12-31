@@ -18,6 +18,8 @@ from app.models.orm import (
 from app.models.schemas import (
     ConfirmNoteRequest,
     ConfirmNoteResponse,
+    ConfirmStageChangeRequest,
+    ConfirmStageChangeResponse,
     McpConfigOut,
     McpServerStatusUpdateRequest,
     McpTokenCreateResponse,
@@ -35,6 +37,7 @@ from app.services.auth_service import (
 )
 from app.services.crm_service import (
     confirm_and_save_note,
+    move_deal_stage,
     push_activity,
     serialize_deal,
     serialize_followup,
@@ -317,6 +320,11 @@ def confirm_pending_note(
             status_code=status.HTTP_409_CONFLICT,
             detail=f"Confirmation '{confirmation_id}' is already {pending.status}.",
         )
+    if pending.kind != "call_note":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Confirmation '{confirmation_id}' is of kind '{pending.kind}', not 'call_note'.",
+        )
 
     ws = db.get(Workspace, current_user.workspace_id)
     assert ws is not None
@@ -334,6 +342,76 @@ def confirm_pending_note(
         note=serialize_note(note),
         createdFollowUps=[serialize_followup(f) for f in created_fus],
         skippedDuplicates=skipped_dups,
+        deal=serialize_deal(deal),
+    )
+
+
+@router.post(
+    "/confirmations/{confirmation_id}/confirm-stage",
+    response_model=ConfirmStageChangeResponse,
+)
+def confirm_pending_stage_change(
+    confirmation_id: str,
+    payload: ConfirmStageChangeRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> ConfirmStageChangeResponse:
+    """Approve a staged MCP Won/Lost stage change and update the deal in PostgreSQL."""
+    pending = (
+        db.query(PendingConfirmation)
+        .filter(
+            PendingConfirmation.id == confirmation_id,
+            PendingConfirmation.workspace_id == current_user.workspace_id,
+        )
+        .first()
+    )
+    if not pending:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Pending confirmation '{confirmation_id}' not found.",
+        )
+    if pending.status != "pending":
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"Confirmation '{confirmation_id}' is already {pending.status}.",
+        )
+    if pending.kind != "stage_change":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Confirmation '{confirmation_id}' is of kind '{pending.kind}', not 'stage_change'.",
+        )
+
+    proposed = payload.stage or pending.payload.get("proposedStage")
+    if proposed not in ("lead", "qualified", "proposal", "negotiation", "won", "lost"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Staged confirmation does not contain a valid target stage.",
+        )
+
+    reason = (
+        payload.closedReason
+        if payload.closedReason is not None
+        else str(pending.payload.get("closedReason") or "")
+    )
+
+    ws = db.get(Workspace, current_user.workspace_id)
+    assert ws is not None
+    deal = move_deal_stage(
+        db,
+        workspace=ws,
+        deal_id=pending.deal_id,
+        new_stage=proposed,  # type: ignore[arg-type]
+        closed_reason=reason,
+        confirmed=True,
+        via_mcp=True,
+    )
+    pending.status = "confirmed"
+    pending.resolved_at = utc_now()
+    db.commit()
+    db.refresh(deal)
+
+    return ConfirmStageChangeResponse(
+        confirmationId=pending.id,
         deal=serialize_deal(deal),
     )
 
