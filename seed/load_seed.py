@@ -122,6 +122,11 @@ def seed_database(db: Session, *, force_reset: bool = False) -> dict:
             if row:
                 row.enabled = True
 
+    # Reset MCP tokens on force_reset so repeated CI tests against shared PostgreSQL stay isolated
+    if force_reset:
+        db.query(McpToken).filter(McpToken.workspace_id == workspace.id).delete()
+        db.flush()
+
     # Ensure at least one active MCP Bearer token exists
     active_token = (
         db.query(McpToken)
@@ -130,18 +135,26 @@ def seed_database(db: Session, *, force_reset: bool = False) -> dict:
     )
     if active_token is None:
         seed_raw = settings.default_mcp_token_seed
-        db.add(
-            McpToken(
-                id="tok-seed-default",
-                workspace_id=workspace.id,
-                label="Default Demo MCP Token",
-                token_hash=hash_mcp_token(seed_raw),
-                token_prefix=seed_raw[:11],
-                token_last4=seed_raw[-4:],
-                is_active=True,
-                created_by_user_id=demo_user.id,
-            )
+        seed_hash = hash_mcp_token(seed_raw)
+        existing_seed_tok = (
+            db.query(McpToken).filter(McpToken.token_hash == seed_hash).first()
         )
+        if existing_seed_tok:
+            existing_seed_tok.is_active = True
+            existing_seed_tok.revoked_at = None
+        else:
+            db.add(
+                McpToken(
+                    id="tok-seed-default",
+                    workspace_id=workspace.id,
+                    label="Default Demo MCP Token",
+                    token_hash=seed_hash,
+                    token_prefix=seed_raw[:11],
+                    token_last4=seed_raw[-4:],
+                    is_active=True,
+                    created_by_user_id=demo_user.id,
+                )
+            )
 
     existing_deal_count = db.query(Deal).filter(Deal.workspace_id == workspace.id).count()
     if existing_deal_count > 0 and not force_reset:
