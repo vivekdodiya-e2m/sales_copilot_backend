@@ -195,12 +195,13 @@ def seed_database(db: Session, *, force_reset: bool = False) -> dict:
     note_count = 0
     followup_count = 0
 
+    # 1) Insert all Deals first and flush so child FKs (contacts, notes, follow-ups, activities)
+    #    resolve cleanly under strict PostgreSQL foreign-key enforcement.
     for raw in raw_deals:
         contact_info = raw["contact"]
         deal_extras = extra_by_deal.get(raw["id"], [])
         all_contact_names = [contact_info["name"]] + [c["name"] for c in deal_extras]
 
-        # Precompute open follow-ups to determine next_followup_date
         open_dates: list[date] = []
         for f in raw.get("followUps", []):
             if not f.get("completed", False):
@@ -237,22 +238,48 @@ def seed_database(db: Session, *, force_reset: bool = False) -> dict:
         )
         db.add(deal)
         deal_count += 1
+    db.flush()
 
-        primary_contact = Contact(
-            id=contact_info["id"],
-            workspace_id=workspace.id,
-            deal_id=raw["id"],
-            name=contact_info["name"],
-            role=contact_info["role"],
-            agency_name=raw["agencyName"],
-            email=contact_info["email"],
-            phone=contact_info["phone"],
-            location=contact_info["location"],
-            last_interaction_date=_shift_date(-int(raw["lastInteractionDaysAgo"])),
+    # 2) Insert all primary + secondary Contacts and flush before FollowUps reference contact_id.
+    for raw in raw_deals:
+        contact_info = raw["contact"]
+        db.add(
+            Contact(
+                id=contact_info["id"],
+                workspace_id=workspace.id,
+                deal_id=raw["id"],
+                name=contact_info["name"],
+                role=contact_info["role"],
+                agency_name=raw["agencyName"],
+                email=contact_info["email"],
+                phone=contact_info["phone"],
+                location=contact_info["location"],
+                last_interaction_date=_shift_date(-int(raw["lastInteractionDaysAgo"])),
+            )
         )
-        db.add(primary_contact)
         contact_count += 1
 
+    for ec in extra_contacts:
+        db.add(
+            Contact(
+                id=ec["id"],
+                workspace_id=workspace.id,
+                deal_id=ec["dealId"],
+                name=ec["name"],
+                role=ec["role"],
+                agency_name=ec["agencyName"],
+                email=ec["email"],
+                phone=ec["phone"],
+                location=ec["location"],
+                last_interaction_date=_shift_date(-int(ec.get("lastInteractionDaysAgo", 7))),
+            )
+        )
+        contact_count += 1
+    db.flush()
+
+    # 3) Insert DealNotes and flush before FollowUps / ActivityEvents.
+    for raw in raw_deals:
+        contact_info = raw["contact"]
         for n in raw.get("notes", []):
             note_id = f"NT-{note_counter}"
             note_counter += 1
@@ -281,7 +308,11 @@ def seed_database(db: Session, *, force_reset: bool = False) -> dict:
             )
             db.add(note)
             note_count += 1
+    db.flush()
 
+    # 4) Insert FollowUps (referencing deals + contacts).
+    for raw in raw_deals:
+        contact_info = raw["contact"]
         for f in raw.get("followUps", []):
             fu_id = f"FU-{followup_counter}"
             followup_counter += 1
@@ -307,24 +338,7 @@ def seed_database(db: Session, *, force_reset: bool = False) -> dict:
             )
             db.add(fu)
             followup_count += 1
-
-    # Add secondary contacts for multi-stakeholder agencies
-    for ec in extra_contacts:
-        db.add(
-            Contact(
-                id=ec["id"],
-                workspace_id=workspace.id,
-                deal_id=ec["dealId"],
-                name=ec["name"],
-                role=ec["role"],
-                agency_name=ec["agencyName"],
-                email=ec["email"],
-                phone=ec["phone"],
-                location=ec["location"],
-                last_interaction_date=_shift_date(-int(ec.get("lastInteractionDaysAgo", 7))),
-            )
-        )
-        contact_count += 1
+    db.flush()
 
     # Seed initial activity events
     now = utc_now()
