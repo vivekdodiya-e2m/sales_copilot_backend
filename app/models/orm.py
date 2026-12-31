@@ -36,6 +36,16 @@ class EmbeddingVector(TypeDecorator):
     impl = Text
     cache_ok = True
 
+    class comparator_factory(TypeDecorator.Comparator):
+        def cosine_distance(self, other: Any):
+            return self.op("<=>", return_type=Float)(other)
+
+        def l2_distance(self, other: Any):
+            return self.op("<->", return_type=Float)(other)
+
+        def max_inner_product(self, other: Any):
+            return self.op("<#>", return_type=Float)(other)
+
     def __init__(self, dim: int = EMBEDDING_DIM) -> None:
         super().__init__()
         self.dim = dim
